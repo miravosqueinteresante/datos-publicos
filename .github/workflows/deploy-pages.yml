@@ -3,6 +3,11 @@ name: deploy-pages
 on:
   push:
     branches: [main]
+  # Los commits de datos llevan [skip ci], que saltea todos los workflows,
+  # incluido este. Sin este trigger el sitio queda congelado aunque main avance.
+  workflow_run:
+    workflows: ["Actualizar ANDE", "Actualizar Itaipú", "Actualizar Yacyretá"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,9 +21,14 @@ concurrency:
 
 jobs:
   build:
+    # Un workflow_run se dispara también cuando el workflow de datos falla.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # workflow_run apunta al HEAD de main, que ya incluye el commit de datos.
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
