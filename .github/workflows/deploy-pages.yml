@@ -30,7 +30,7 @@ jobs:
           # workflow_run apunta al HEAD de main, que ya incluye el commit de datos.
           ref: main
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: www
   deploy:
