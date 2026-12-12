@@ -1,0 +1,215 @@
+{
+  "_meta": {
+    "titulo": "Espera y cierre de reclamos por dependencia",
+    "fuente": "Departamento de Atención al Ciudadano, Municipalidad de Asunción",
+    "pedido": "106387",
+    "fecha_corte": "11/09/2026",
+    "generado": "2026-12-12",
+    "nota": "Espera medida desde la fecha registrada en el archivo (derivación en 2023–2024, alta en 2025–2026), no desde la presentación del vecino. La tasa de cierre no distingue entre «no cerró» y «no informó el cierre al DAC»."
+  },
+  "espera": {
+    "global": {
+      "n": 10503,
+      "mediana": 622,
+      "p90": 1213,
+      "cubos": {
+        "lt90": 881,
+        "d90_364": 2730,
+        "d365_729": 2365,
+        "gte730": 4527
+      }
+    },
+    "arbolado": {
+      "n": 3636,
+      "mediana": 717.0,
+      "p90": 1234,
+      "cubos": {
+        "lt90": 271,
+        "d90_364": 702,
+        "d365_729": 879,
+        "gte730": 1784
+      }
+    },
+    "servicio": {
+      "n": 1890,
+      "mediana": 750.0,
+      "p90": 1260,
+      "cubos": {
+        "lt90": 124,
+        "d90_364": 362,
+        "d365_729": 437,
+        "gte730": 967
+      }
+    }
+  },
+  "cierre": [
+    {
+      "dependencia": "DIRECCION GENERAL DE GESTION AMBIENTAL",
+      "etiqueta": "Gestión Ambiental",
+      "por_anio": {
+        "2023": {
+          "tasa": 2.1,
+          "finalizados": 36,
+          "pendientes": 1647,
+          "cubierto": true
+        },
+        "2024": {
+          "tasa": null,
+          "finalizados": 0,
+          "pendientes": 1374,
+          "cubierto": false
+        },
+        "2025": {
+          "tasa": 11.6,
+          "finalizados": 132,
+          "pendientes": 1007,
+          "cubierto": true
+        },
+        "2026": {
+          "tasa": 0.8,
+          "finalizados": 8,
+          "pendientes": 1045,
+          "cubierto": true
+        }
+      }
+    },
+    {
+      "dependencia": "DIRECCION DE LA POLICIA MUNICIPAL DE VIGILANCIA",
+      "etiqueta": "Policía Municipal de Vigilancia",
+      "por_anio": {
+        "2023": {
+          "tasa": 95.6,
+          "finalizados": 1472,
+          "pendientes": 67,
+          "cubierto": true
+        },
+        "2024": {
+          "tasa": 88.4,
+          "finalizados": 1078,
+          "pendientes": 142,
+          "cubierto": true
+        },
+        "2025": {
+          "tasa": 57.0,
+          "finalizados": 603,
+          "pendientes": 454,
+          "cubierto": true
+        },
+        "2026": {
+          "tasa": 21.2,
+          "finalizados": 132,
+          "pendientes": 492,
+          "cubierto": true
+        }
+      }
+    },
+    {
+      "dependencia": "POLICIA MUNICIPAL DE TRANSITO",
+      "etiqueta": "Policía Municipal de Tránsito",
+      "por_anio": {
+        "2023": {
+          "tasa": 62.4,
+          "finalizados": 368,
+          "pendientes": 222,
+          "cubierto": true
+        },
+        "2024": {
+          "tasa": 85.8,
+          "finalizados": 392,
+          "pendientes": 65,
+          "cubierto": true
+        },
+        "2025": {
+          "tasa": 44.6,
+          "finalizados": 172,
+          "pendientes": 214,
+          "cubierto": true
+        },
+        "2026": {
+          "tasa": 12.0,
+          "finalizados": 35,
+          "pendientes": 256,
+          "cubierto": true
+        }
+      }
+    },
+    {
+      "dependencia": "DIRECCION DE VIALIDAD",
+      "etiqueta": "Dirección de Vialidad",
+      "por_anio": {
+        "2023": {
+          "tasa": null,
+          "finalizados": 0,
+          "pendientes": 0,
+          "cubierto": false
+        },
+        "2024": {
+          "tasa": null,
+          "finalizados": 0,
+          "pendientes": 0,
+          "cubierto": false
+        },
+        "2025": {
+          "tasa": 19.6,
+          "finalizados": 89,
+          "pendientes": 364,
+          "cubierto": true
+        },
+        "2026": {
+          "tasa": 16.6,
+          "finalizados": 83,
+          "pendientes": 417,
+          "cubierto": true
+        }
+      }
+    },
+    {
+      "dependencia": "DIRECCION GENERAL DE DESARROLLO URBANO",
+      "etiqueta": "Desarrollo Urbano",
+      "por_anio": {
+        "2023": {
+          "tasa": 22.0,
+          "finalizados": 76,
+          "pendientes": 269,
+          "cubierto": true
+        },
+        "2024": {
+          "tasa": null,
+          "finalizados": 0,
+          "pendientes": 275,
+          "cubierto": false
+        },
+        "2025": {
+          "tasa": 23.4,
+          "finalizados": 39,
+          "pendientes": 128,
+          "cubierto": true
+        },
+        "2026": {
+          "tasa": 1.4,
+          "finalizados": 1,
+          "pendientes": 70,
+          "cubierto": true
+        }
+      }
+    }
+  ],
+  "cobertura_finalizados": {
+    "2023": {
+      "cubiertas": 10,
+      "totales": 14
+    },
+    "2024": {
+      "cubiertas": 5,
+      "totales": 13
+    },
+    "2025": {
+      "cubiertas": 13,
+      "totales": 14
+    },
+    "2026": {
+      "cubiertas": 11,
+      "totales": 18
+    }
+  }
+}
