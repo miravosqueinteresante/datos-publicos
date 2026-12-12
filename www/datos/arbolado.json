@@ -1,0 +1,248 @@
+{
+  "_meta": {
+    "titulo": "Arbolado urbano — reclamos y autorizaciones",
+    "fuente": "Departamento de Atención al Ciudadano, Municipalidad de Asunción",
+    "pedido": "106387",
+    "fecha_corte": "11/09/2026",
+    "generado": "2026-12-12",
+    "nota": "Conteos agregados de diez categorías relacionadas con el arbolado. No son equivalentes entre sí (servicio, autorización, denuncia, evaluación e incidente). El dataset no contiene días posteriores al 11/09/2026: no incluye la gestión iniciada el 3/11/2026.",
+    "nota_administracion": "por_administracion agrupa los registros por la fecha del registro (derivación o realización según el año), no por la gestión que los resolvió. Un registro ingresado en una gestión puede haber sido finalizado en otra."
+  },
+  "grupos": [
+    {
+      "grupo": "servicio",
+      "titulo": "Núcleo de servicio",
+      "categorias": [
+        {
+          "categoria": "PODA DE ARBOLES EN LA VIA PUBLICA",
+          "etiqueta": "Poda de árboles en la vía pública",
+          "total": 1306,
+          "por_anio": {
+            "2023": 399,
+            "2024": 309,
+            "2025": 340,
+            "2026": 258
+          },
+          "por_estado": {
+            "ANULADO": 6,
+            "FINALIZADO": 56,
+            "PENDIENTE": 1244
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 352,
+            "rodriguez_2023_2025_08_21": 954
+          }
+        },
+        {
+          "categoria": "DESTRONQUE DE ARBOLES",
+          "etiqueta": "Destronque de árboles",
+          "total": 676,
+          "por_anio": {
+            "2023": 217,
+            "2024": 182,
+            "2025": 156,
+            "2026": 121
+          },
+          "por_estado": {
+            "FINALIZADO": 30,
+            "PENDIENTE": 646
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 167,
+            "rodriguez_2023_2025_08_21": 509
+          }
+        }
+      ],
+      "total": 1982
+    },
+    {
+      "grupo": "autorizaciones",
+      "titulo": "Autorizaciones",
+      "categorias": [
+        {
+          "categoria": "AUTORIZACION PARA PODA (POR CUENTA PROPIA)",
+          "etiqueta": "Autorización para poda (por cuenta propia)",
+          "total": 593,
+          "por_anio": {
+            "2023": 164,
+            "2024": 136,
+            "2025": 157,
+            "2026": 136
+          },
+          "por_estado": {
+            "ANULADO": 1,
+            "FINALIZADO": 15,
+            "PENDIENTE": 577
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 174,
+            "rodriguez_2023_2025_08_21": 419
+          }
+        },
+        {
+          "categoria": "AUTORIZACION DE DESTRONQUE POR CUENTA PROPIA",
+          "etiqueta": "Autorización de destronque por cuenta propia",
+          "total": 420,
+          "por_anio": {
+            "2023": 95,
+            "2024": 103,
+            "2025": 135,
+            "2026": 87
+          },
+          "por_estado": {
+            "FINALIZADO": 11,
+            "PENDIENTE": 409
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 130,
+            "rodriguez_2023_2025_08_21": 290
+          }
+        }
+      ],
+      "total": 1013
+    },
+    {
+      "grupo": "otros",
+      "titulo": "Otros registros de arbolado",
+      "categorias": [
+        {
+          "categoria": "PODA INTERIOR - NOTIFICAR",
+          "etiqueta": "Poda interior — notificar",
+          "total": 491,
+          "por_anio": {
+            "2023": 131,
+            "2024": 143,
+            "2025": 115,
+            "2026": 102
+          },
+          "por_estado": {
+            "ANULADO": 2,
+            "FINALIZADO": 12,
+            "PENDIENTE": 477
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 146,
+            "rodriguez_2023_2025_08_21": 345
+          }
+        },
+        {
+          "categoria": "PODA Y/O DESTRONQUE ILEGAL",
+          "etiqueta": "Poda y/o destronque ilegal",
+          "total": 211,
+          "por_anio": {
+            "2023": 57,
+            "2024": 75,
+            "2025": 46,
+            "2026": 33
+          },
+          "por_estado": {
+            "FINALIZADO": 5,
+            "PENDIENTE": 206
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 52,
+            "rodriguez_2023_2025_08_21": 159
+          }
+        },
+        {
+          "categoria": "INTERVENCION ENTRE VECINOS/ PODA O DESTRONQUE",
+          "etiqueta": "Intervención entre vecinos / poda o destronque",
+          "total": 7,
+          "por_anio": {
+            "2023": 3,
+            "2024": 2,
+            "2025": 0,
+            "2026": 2
+          },
+          "por_estado": {
+            "ANULADO": 1,
+            "PENDIENTE": 6
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 2,
+            "rodriguez_2023_2025_08_21": 5
+          }
+        },
+        {
+          "categoria": "EVALUACION FITOSANITARIA",
+          "etiqueta": "Evaluación fitosanitaria",
+          "total": 31,
+          "por_anio": {
+            "2023": 17,
+            "2024": 4,
+            "2025": 4,
+            "2026": 6
+          },
+          "por_estado": {
+            "ANULADO": 1,
+            "PENDIENTE": 30
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 9,
+            "rodriguez_2023_2025_08_21": 22
+          }
+        },
+        {
+          "categoria": "RETIRO DE RAMAS",
+          "etiqueta": "Retiro de ramas",
+          "total": 21,
+          "por_anio": {
+            "2023": 12,
+            "2024": 4,
+            "2025": 5,
+            "2026": 0
+          },
+          "por_estado": {
+            "PENDIENTE": 21
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 4,
+            "rodriguez_2023_2025_08_21": 17
+          }
+        },
+        {
+          "categoria": "ARBOL CAIDO",
+          "etiqueta": "Árbol caído",
+          "total": 20,
+          "por_anio": {
+            "2023": 8,
+            "2024": 7,
+            "2025": 2,
+            "2026": 3
+          },
+          "por_estado": {
+            "PENDIENTE": 20
+          },
+          "por_administracion": {
+            "bello_2025_08_22_2026_09_11": 5,
+            "rodriguez_2023_2025_08_21": 15
+          }
+        }
+      ],
+      "total": 781
+    }
+  ],
+  "total_registros_arbolado": 3776,
+  "titular": {
+    "categoria": "PODA DE ARBOLES EN LA VIA PUBLICA",
+    "total": 1306,
+    "pct_sobre_total": 8.4
+  },
+  "administraciones": [
+    {
+      "id": "rodriguez_2023_2025_08_21",
+      "desde": "2023-01-01",
+      "hasta": "2025-08-21",
+      "intendente": "Óscar «Nenecho» Rodríguez",
+      "partido": "ANR — Honor Colorado"
+    },
+    {
+      "id": "bello_2025_08_22_2026_09_11",
+      "desde": "2025-08-22",
+      "hasta": "2026-09-11",
+      "intendente": "Luis Bello",
+      "partido": "ANR — Honor Colorado"
+    }
+  ],
+  "sin_fecha": 0
+}

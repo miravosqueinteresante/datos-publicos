@@ -22,6 +22,75 @@ import openpyxl
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(REPO_DIR, "www", "datos", "reclamos.json")
+OUT_ARBOLADO = os.path.join(REPO_DIR, "www", "datos", "arbolado.json")
+
+FECHA_CORTE = "2026-09-11"
+
+# Taxonomía publicable del arbolado: ver
+# Reclamos Municipalidad/Emergencia/taxonomia-arbolado.md
+ARBOLADO_GRUPOS = [
+    {
+        "grupo": "servicio",
+        "titulo": "Núcleo de servicio",
+        "categorias": [
+            "PODA DE ARBOLES EN LA VIA PUBLICA",
+            "DESTRONQUE DE ARBOLES",
+        ],
+    },
+    {
+        "grupo": "autorizaciones",
+        "titulo": "Autorizaciones",
+        "categorias": [
+            "AUTORIZACION PARA PODA (POR CUENTA PROPIA)",
+            "AUTORIZACION DE DESTRONQUE POR CUENTA PROPIA",
+        ],
+    },
+    {
+        "grupo": "otros",
+        "titulo": "Otros registros de arbolado",
+        "categorias": [
+            "PODA INTERIOR - NOTIFICAR",
+            "PODA Y/O DESTRONQUE ILEGAL",
+            "INTERVENCION ENTRE VECINOS/ PODA O DESTRONQUE",
+            "EVALUACION FITOSANITARIA",
+            "RETIRO DE RAMAS",
+            "ARBOL CAIDO",
+        ],
+    },
+]
+
+# Etiqueta legible para publicar. El dataset llega en mayúsculas y sin acentos.
+ETIQUETAS = {
+    "PODA DE ARBOLES EN LA VIA PUBLICA": "Poda de árboles en la vía pública",
+    "DESTRONQUE DE ARBOLES": "Destronque de árboles",
+    "AUTORIZACION PARA PODA (POR CUENTA PROPIA)": "Autorización para poda (por cuenta propia)",
+    "AUTORIZACION DE DESTRONQUE POR CUENTA PROPIA": "Autorización de destronque por cuenta propia",
+    "PODA INTERIOR - NOTIFICAR": "Poda interior — notificar",
+    "PODA Y/O DESTRONQUE ILEGAL": "Poda y/o destronque ilegal",
+    "INTERVENCION ENTRE VECINOS/ PODA O DESTRONQUE": "Intervención entre vecinos / poda o destronque",
+    "EVALUACION FITOSANITARIA": "Evaluación fitosanitaria",
+    "RETIRO DE RAMAS": "Retiro de ramas",
+    "ARBOL CAIDO": "Árbol caído",
+}
+
+# Los registros del dataset llegan hasta el 11/09/2026: la gestión Núñez
+# (desde 3/11/2026) no tiene ningún día en esta serie.
+ADMINISTRACIONES = [
+    {
+        "id": "rodriguez_2023_2025_08_21",
+        "desde": "2023-01-01",
+        "hasta": "2025-08-21",
+        "intendente": "Óscar «Nenecho» Rodríguez",
+        "partido": "ANR — Honor Colorado",
+    },
+    {
+        "id": "bello_2025_08_22_2026_09_11",
+        "desde": "2025-08-22",
+        "hasta": "2026-09-11",
+        "intendente": "Luis Bello",
+        "partido": "ANR — Honor Colorado",
+    },
+]
 
 # archivo -> (anio, sheet_pendiente, sheet_finalizado, mapping)
 FILES = {
@@ -130,7 +199,13 @@ def iter_rows(path, sheet, mapping, anio, estado_por_defecto):
     hdr = [str(h).strip() if h is not None else "" for h in header]
 
     def idx(name):
-        return hdr.index(name) if name in hdr else None
+        # Tolerante a espacios sobrantes: el encabezado 2024 trae "Dependencia"
+        # y el mapeo histórico decía "Dependencia " (con espacio final).
+        target = " ".join(str(name).split())
+        for k, h in enumerate(hdr):
+            if " ".join(str(h).split()) == target:
+                return k
+        return None
 
     i = {k: idx(v) for k, v in mapping.items()}
     for r in rows:
@@ -247,6 +322,83 @@ def aggregate(records):
     }
 
 
+def build_arbolado(records):
+    """Bloque agregado de arbolado para la página de la emergencia.
+
+    No publica registros individuales: solo conteos por grupo, categoría,
+    año, estado y administración.
+    """
+    def admin_id(fecha):
+        if not fecha:
+            return "sin_fecha"
+        for a in ADMINISTRACIONES:
+            if a["desde"] <= fecha <= a["hasta"]:
+                return a["id"]
+        return "sin_fecha"
+
+    categorias_arbolado = {c for g in ARBOLADO_GRUPOS for c in g["categorias"]}
+    arbol = [r for r in records if r["tipo"] in categorias_arbolado]
+
+    grupos = []
+    por_categoria = {}
+    for g in ARBOLADO_GRUPOS:
+        cats = []
+        for categoria in g["categorias"]:
+            rs = [r for r in arbol if r["tipo"] == categoria]
+            item = {
+                "categoria": categoria,
+                "etiqueta": ETIQUETAS.get(categoria, categoria.title()),
+                "total": len(rs),
+                "por_anio": {str(a): sum(1 for r in rs if r["anio"] == a)
+                             for a in (2023, 2024, 2025, 2026)},
+                "por_estado": dict(sorted(Counter(r["estado"] for r in rs).items())),
+                "por_administracion": dict(sorted(
+                    Counter(admin_id(r["fecha"]) for r in rs).items())),
+            }
+            por_categoria[categoria] = item
+            cats.append(item)
+        grupos.append({
+            "grupo": g["grupo"],
+            "titulo": g["titulo"],
+            "categorias": cats,
+            "total": sum(c["total"] for c in cats),
+        })
+
+    titular = por_categoria["PODA DE ARBOLES EN LA VIA PUBLICA"]
+    total = len(records)
+
+    return {
+        "_meta": {
+            "titulo": "Arbolado urbano — reclamos y autorizaciones",
+            "fuente": "Departamento de Atención al Ciudadano, Municipalidad de Asunción",
+            "pedido": "106387",
+            "fecha_corte": "11/09/2026",
+            "generado": datetime.utcnow().strftime("%Y-%m-%d"),
+            "nota": (
+                "Conteos agregados de diez categorías relacionadas con el arbolado. "
+                "No son equivalentes entre sí (servicio, autorización, denuncia, "
+                "evaluación e incidente). El dataset no contiene días posteriores "
+                "al 11/09/2026: no incluye la gestión iniciada el 3/11/2026."
+            ),
+            "nota_administracion": (
+                "por_administracion agrupa los registros por la fecha del registro "
+                "(derivación o realización según el año), no por la gestión que los "
+                "resolvió. Un registro ingresado en una gestión puede haber sido "
+                "finalizado en otra."
+            ),
+        },
+        "grupos": grupos,
+        "total_registros_arbolado": len(arbol),
+        "titular": {
+            "categoria": titular["categoria"],
+            "total": titular["total"],
+            "pct_sobre_total": round(titular["total"] / total * 100, 1) if total else 0,
+        },
+        "administraciones": ADMINISTRACIONES,
+        "sin_fecha": sum(1 for r in arbol if not r["fecha"]),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fuente", default=r"C:\Users\pc\Desktop\Proyectos\Reclamos Municipalidad",
@@ -311,6 +463,13 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print("OK: %s (%d registros agregados)" % (OUT_PATH, total))
+
+    arbolado = build_arbolado(records)
+    with open(OUT_ARBOLADO, "w", encoding="utf-8") as f:
+        json.dump(arbolado, f, ensure_ascii=False, indent=2)
+    print("OK: %s (%d registros de arbolado en %d categorías)" % (
+        OUT_ARBOLADO, arbolado["total_registros_arbolado"],
+        sum(len(g["categorias"]) for g in arbolado["grupos"])))
 
 
 if __name__ == "__main__":

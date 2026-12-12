@@ -8,7 +8,7 @@
     "fecha_corte": "11/09/2026",
     "licencia": "CC BY 4.0 (aplica al procesamiento derivado, no a la titularidad de los datos originales)",
     "independencia": "Proyecto independiente, no oficial. No está afiliado a la Municipalidad de Asunción.",
-    "sincronizado": "2026-10-02",
+    "sincronizado": "2026-12-12",
     "registros": 15560,
     "nota": "Datos anonimizados y agregados. No se publican registros individuales ni datos personales. Barrios: cobertura parcial (sin barrio en 2023; campo mezclado con dirección en 2024). Conteos de barrio menores a 5 se omiten (protección de reidentificación)."
   },
@@ -21,7 +21,7 @@
     "categoria_top": "PODA DE ARBOLES EN LA VIA PUBLICA",
     "categoria_top_total": 1306,
     "dependencia_top": "DIRECCION GENERAL DE GESTION AMBIENTAL",
-    "dependencia_top_total": 3890
+    "dependencia_top_total": 5264
   },
   "por_anio": [
     {
@@ -726,15 +726,15 @@
   "por_dependencia": [
     {
       "nombre": "DIRECCION GENERAL DE GESTION AMBIENTAL",
-      "total": 3890
+      "total": 5264
     },
     {
       "nombre": "DIRECCION DE LA POLICIA MUNICIPAL DE VIGILANCIA",
-      "total": 3228
+      "total": 4448
     },
     {
       "nombre": "POLICIA MUNICIPAL DE TRANSITO",
-      "total": 1268
+      "total": 1725
     },
     {
       "nombre": "DIRECCION DE VIALIDAD",
@@ -742,35 +742,35 @@
     },
     {
       "nombre": "DIRECCION GENERAL DE DESARROLLO URBANO",
-      "total": 602
+      "total": 877
     },
     {
       "nombre": "DIRECCION DE OBRAS PARTICULARES - DEPARTAMENTO DE FISCALIZACION DE OBRAS PARTICULARES",
-      "total": 498
+      "total": 744
     },
     {
       "nombre": "D. P. M. F. - DEPARTAMENTO FISCALIZADOR DE NEGOCIO",
-      "total": 322
+      "total": 504
+    },
+    {
+      "nombre": "UNIDAD DE DENUNCIAS Y RECLAMOS",
+      "total": 242
+    },
+    {
+      "nombre": "DIRECCION DE SERVICIOS URBANOS",
+      "total": 207
     },
     {
       "nombre": "DIRECCION DE OBRAS PARTICULARES - DEPARTAMENTO DE FISCALIZACION DE OBRAS",
       "total": 178
     },
     {
-      "nombre": "UNIDAD DE DENUNCIAS Y RECLAMOS",
-      "total": 172
-    },
-    {
-      "nombre": "DIRECCION DE SERVICIOS URBANOS",
-      "total": 166
-    },
-    {
       "nombre": "DIRECCION DE DEFENSA DEL CONSUMIDOR",
-      "total": 118
+      "total": 162
     },
     {
       "nombre": "DIRECCION DE OBRAS PARTICULARES",
-      "total": 69
+      "total": 95
     },
     {
       "nombre": "D. P. M. F. - DIRECCION DE POLICIA MUNICIPAL FISCALIZADORA",
@@ -781,16 +781,16 @@
       "total": 26
     },
     {
-      "nombre": "DIRECCION DE DEFENSA DEL CONSUMIDOR - DEPARTAMENTO DE SALUBRIDAD",
-      "total": 15
+      "nombre": "UNIDAD DE SEMAFOROS - DIRECCION DE TRANSITO",
+      "total": 25
     },
     {
-      "nombre": "UNIDAD DE SEMAFOROS - DIRECCION DE TRANSITO",
-      "total": 14
+      "nombre": "DIRECCION DE DEFENSA DEL CONSUMIDOR - DEPARTAMENTO DE SALUBRIDAD",
+      "total": 19
     },
     {
       "nombre": "DIRECCION DE CATASTRO - DEPARTAMENTO DE PCI",
-      "total": 13
+      "total": 18
     },
     {
       "nombre": "D. P. M. F. – DIRECCION DE POLICIA MUNICIPAL FISCALIZADORA",
