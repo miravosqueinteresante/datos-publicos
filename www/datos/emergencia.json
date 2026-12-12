@@ -211,5 +211,15 @@
       "cubiertas": 11,
       "totales": 18
     }
+  },
+  "barrios": {
+    "2025": {
+      "con_arbolado": 78,
+      "total": 112
+    },
+    "2026": {
+      "con_arbolado": 61,
+      "total": 69
+    }
   }
 }

@@ -60,6 +60,12 @@ def test_cobertura_cuatro_anios(data):
     assert set(data["cobertura_finalizados"]) == {"2023", "2024", "2025", "2026"}
 
 
+def test_barrios_solo_2025_y_2026(data):
+    assert data["barrios"]["2025"] == {"con_arbolado": 78, "total": 112}
+    assert data["barrios"]["2026"] == {"con_arbolado": 61, "total": 69}
+    assert set(data["barrios"]) == {"2025", "2026"}
+
+
 def test_cinco_dependencias_ordenadas(data):
     assert len(data["cierre"]) == 5
     assert data["cierre"][0]["etiqueta"] == "Gestión Ambiental"

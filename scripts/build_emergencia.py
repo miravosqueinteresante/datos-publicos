@@ -129,6 +129,7 @@ def load_records(src: str) -> list[dict]:
             i_fecha = next((idx[h] for h in ("Fecha", "Fecha de derivacion",
                                              "Fecha de derivación", "Fecha de realización")
                             if h in idx), None)
+            i_barrio = idx.get("Barrio") or idx.get("Barrio y direccion")
             for r in rows:
                 if all(c is None or str(c).strip() == "" for c in r):
                     continue
@@ -139,6 +140,7 @@ def load_records(src: str) -> list[dict]:
                     "estado": estado,
                     "tipo": norm(r[i_tipo]) if i_tipo is not None and i_tipo < len(r) else "",
                     "dep": norm(r[i_dep]) if i_dep is not None and i_dep < len(r) else "",
+                    "barrio": norm(r[i_barrio]) if i_barrio is not None and i_barrio < len(r) else "",
                     "fecha": parse_fecha(r[i_fecha]) if i_fecha is not None and i_fecha < len(r) else None,
                 })
         wb.close()
@@ -216,6 +218,23 @@ def build_cobertura(records: list[dict]) -> dict:
     return salida
 
 
+def build_barrios(records: list[dict]) -> dict:
+    """Cobertura territorial. Solo 2025 y 2026 traen barrio utilizable.
+
+    2023 no registra barrio; 2024 mezcla barrio con dirección en un solo campo.
+    """
+    salida = {}
+    for anio in (2025, 2026):
+        con_barrio = {r["barrio"] for r in records if r["anio"] == anio and r["barrio"]}
+        con_arbolado = {r["barrio"] for r in records
+                        if r["anio"] == anio and r["barrio"] and r["tipo"] in ARBOLADO}
+        salida[str(anio)] = {
+            "con_arbolado": len(con_arbolado),
+            "total": len(con_barrio),
+        }
+    return salida
+
+
 def build(src: str) -> dict:
     records = load_records(src)
     deps = _dependencias_top(records)
@@ -236,6 +255,7 @@ def build(src: str) -> dict:
         "espera": build_espera(records),
         "cierre": build_cierre(records, deps),
         "cobertura_finalizados": build_cobertura(records),
+        "barrios": build_barrios(records),
     }
 
 
