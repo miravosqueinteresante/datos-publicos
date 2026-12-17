@@ -30,7 +30,7 @@ Cada registro lleva: `id`, `entidad`, `entidad_id`, `indicador`, `valor`, `unida
 - `connectors/itaipu/` — extractor CSV ONS, normalizer, metadata, connector, run, tests (11)
 - `connectors/yacyreta/` — extractor HTML EBY, normalizer, metadata, connector, curados, run, tests (4)
 - `www/` — `energia.html`, `itaipu.html`, `yacyreta.html`, `grafo.html`, `index.html`, `sitemap.xml`, `robots.txt`, `og-image.png`, `css/style.css` (monophase dark `#212529` cian `#3bc9db`, charts canvas con tooltip)
-- `www/datos/` — `ande-indicadores.json` (75), `itaipu-indicadores.json` (135), `yacyreta-indicadores.json` (14), `grafo.json`
+- `www/datos/` — `reclamos.json` (15.560 reclamos del DAC, Municipalidad de Asunción), `arbolado.json` (3.776 registros en diez categorías de arbolado), `emergencia.json` (espera y cierre por dependencia), `ande-indicadores.json` (75), `itaipu-indicadores.json` (135), `yacyreta-indicadores.json` (14), `grafo.json`
 
 ## Entidades
 
