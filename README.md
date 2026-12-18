@@ -31,6 +31,23 @@ Cada registro lleva: `id`, `entidad`, `entidad_id`, `indicador`, `valor`, `unida
 - `connectors/yacyreta/` — extractor HTML EBY, normalizer, metadata, connector, curados, run, tests (4)
 - `www/` — `energia.html`, `itaipu.html`, `yacyreta.html`, `grafo.html`, `index.html`, `sitemap.xml`, `robots.txt`, `og-image.png`, `css/style.css` (monophase dark `#212529` cian `#3bc9db`, charts canvas con tooltip)
 - `www/datos/` — `reclamos.json` (15.560 reclamos del DAC, Municipalidad de Asunción), `arbolado.json` (3.776 registros en diez categorías de arbolado), `emergencia.json` (espera y cierre por dependencia), `ande-indicadores.json` (75), `itaipu-indicadores.json` (135), `yacyreta-indicadores.json` (14), `grafo.json`
+- `verification/` — verificador independiente de los datos publicados (N1 estructura, N2 invariantes, N3 recálculo, N4 evidencia de fuente), estados por registro y CLI `python -m verification` (ver `verification/README.md`)
+- `data/verificacion/` — manifiestos de evidencia por dataset (hash del dato, checks, estados y motivos)
+
+## Verificación
+
+Cada dato publicado pasa por `python -m verification` antes de publicarse:
+
+```bash
+python -m verification            # auditoría en línea (N1–N3 y evidencia N4)
+python -m verification --offline  # sin descargar fuentes (lo que corre en deploy)
+```
+
+El principio es **fail-closed**: una falla N1/N2 o una discrepancia N3 impide
+sobrescribir el JSON publicado y el sitio conserva la última versión buena. Un
+check que no puede ejecutarse (fuente caída) queda `no_ejecutado` y nunca
+asciende el estado de un registro; la evidencia N4 no bloquea. Detalle de
+niveles, estados y comandos en `verification/README.md`.
 
 ## Entidades
 
