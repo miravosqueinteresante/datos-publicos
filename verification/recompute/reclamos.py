@@ -1,15 +1,18 @@
 """Recuento N3 independiente de los reclamos municipales publicados.
 
 Este módulo relee los cuatro XLSX originales de la Municipalidad de Asunción
-con ``openpyxl`` (solo en modo local, por eso el import es perezoso) y cuenta
-las filas con ``Nro Reclamo`` no vacío de las hojas de pendientes y de
-finalizados. El resultado se contrasta contra los KPIs publicados en
+con ``openpyxl`` (solo en modo local, por eso el import es perezoso) y
+reconstruye los conteos publicados: incluye las filas con datos cuyo
+``Nro Reclamo`` no es None y clasifica cada una como pendiente o finalizada
+según la columna ``Estado`` (con el nombre de la hoja como valor por defecto).
+El resultado se contrasta contra los KPIs publicados en
 ``www/datos/reclamos.json``. Si la carpeta fuente no está en el contexto, o si
 algún archivo falta o no se puede leer, el chequeo queda ``no_ejecutado`` con
 el motivo y nunca lanza.
 """
 
 import os
+import unicodedata
 from pathlib import Path
 
 from verification.model import ResultadoRecompute
@@ -28,7 +31,17 @@ ARCHIVOS = (
 HOJAS_PENDIENTES = ("PENDIENTES", "PENDIENTE")
 HOJAS_FINALIZADOS = ("FINALIZADOS", "FINALIZADO")
 COLUMNA_NRO = "Nro Reclamo"
+COLUMNA_ESTADO = "Estado"
 TOLERANCIA_TASA = 0.1
+
+
+def _normalizar(valor):
+    """Texto en mayúsculas, sin acentos y con los espacios colapsados."""
+    if valor is None:
+        return ""
+    texto = unicodedata.normalize("NFD", str(valor))
+    sin_acentos = "".join(c for c in texto if unicodedata.category(c) != "Mn")
+    return " ".join(sin_acentos.split()).upper()
 
 
 def _indice_columna(encabezado, nombre):
@@ -40,22 +53,40 @@ def _indice_columna(encabezado, nombre):
     return None
 
 
-def _contar_hoja(hoja):
-    """Cuenta las filas de la hoja con ``Nro Reclamo`` no vacío."""
+def _contar_hoja(hoja, estado_defecto, conteo):
+    """Acumula en ``conteo`` las filas con datos de la hoja.
+
+    Se salta solo las filas completamente vacías y las filas cuyo
+    ``Nro Reclamo`` es None (la población que usa el generador publicado).
+    El estado sale de la columna ``Estado`` normalizada; si está vacía o
+    ausente se usa ``estado_defecto`` (el nombre de la hoja). Las filas con
+    ``Nro Reclamo`` vacío se cuentan igual y se anotan en ``filas_sin_nro``.
+    """
     filas = hoja.iter_rows(values_only=True)
     encabezado = next(filas, None)
     if encabezado is None:
-        return 0
-    indice = _indice_columna(encabezado, COLUMNA_NRO)
-    if indice is None:
+        return
+    indice_nro = _indice_columna(encabezado, COLUMNA_NRO)
+    if indice_nro is None:
         raise ValueError(f"la hoja {hoja.title!r} no tiene la columna {COLUMNA_NRO!r}")
-    total = 0
+    indice_estado = _indice_columna(encabezado, COLUMNA_ESTADO)
     for fila in filas:
-        if indice < len(fila):
-            valor = fila[indice]
-            if valor is not None and str(valor).strip():
-                total += 1
-    return total
+        if all(celda is None or str(celda).strip() == "" for celda in fila):
+            continue
+        nro = fila[indice_nro] if indice_nro < len(fila) else None
+        if nro is None:
+            continue
+        conteo["total"] += 1
+        if not str(nro).strip():
+            conteo["filas_sin_nro"] += 1
+        estado = ""
+        if indice_estado is not None and indice_estado < len(fila):
+            estado = _normalizar(fila[indice_estado])
+        estado = estado or estado_defecto
+        if estado == "PENDIENTE":
+            conteo["pendientes"] += 1
+        elif estado == "FINALIZADO":
+            conteo["finalizados"] += 1
 
 
 def _buscar_hoja(libro, nombres):
@@ -73,15 +104,14 @@ def _motivo(exc, carpeta):
 
 
 def _contar_archivos(carpeta):
-    """Suma pendientes y finalizados de los cuatro XLSX.
+    """Recuenta los cuatro XLSX y devuelve los acumuladores.
 
     Un archivo que no se puede abrir o leer lanza ``ValueError`` con el motivo.
     Una hoja ausente cuenta 0.
     """
     import openpyxl  # Solo en modo local: el chequeo offline no necesita esto.
 
-    pendientes = 0
-    finalizados = 0
+    conteo = {"total": 0, "pendientes": 0, "finalizados": 0, "filas_sin_nro": 0}
     for nombre in ARCHIVOS:
         ruta = carpeta / nombre
         try:
@@ -93,17 +123,38 @@ def _contar_archivos(carpeta):
         try:
             hoja = _buscar_hoja(libro, HOJAS_PENDIENTES)
             if hoja is not None:
-                pendientes += _contar_hoja(hoja)
+                _contar_hoja(hoja, "PENDIENTE", conteo)
             hoja = _buscar_hoja(libro, HOJAS_FINALIZADOS)
             if hoja is not None:
-                finalizados += _contar_hoja(hoja)
+                _contar_hoja(hoja, "FINALIZADO", conteo)
         except Exception as exc:
             raise ValueError(
                 f"no se pudo leer {nombre}: {_motivo(exc, carpeta)}"
             ) from exc
         finally:
             libro.close()
-    return pendientes, finalizados
+    return conteo
+
+
+def recontar(carpeta) -> dict:
+    """Recuenta los XLSX y devuelve los KPIs propios más las anomalías.
+
+    ``carpeta`` es la carpeta local con los cuatro XLSX. El resultado tiene
+    ``total``, ``pendientes``, ``finalizados`` y ``tasa_resolucion``, más
+    ``filas_sin_nro``: filas incluidas cuyo ``Nro Reclamo`` estaba vacío (el
+    generador publicado también las cuenta, pero la anomalía debe quedar a la
+    vista sin convertirse en una discrepancia falsa). Lanza ``ValueError`` si
+    falta un archivo o no se puede leer.
+    """
+    conteo = _contar_archivos(Path(carpeta))
+    total = conteo["total"]
+    return {
+        "total": total,
+        "pendientes": conteo["pendientes"],
+        "finalizados": conteo["finalizados"],
+        "tasa_resolucion": round(conteo["finalizados"] / total * 100, 1) if total else 0.0,
+        "filas_sin_nro": conteo["filas_sin_nro"],
+    }
 
 
 def _es_numero(valor):
@@ -129,7 +180,8 @@ def verificar_reclamos(publicado: dict, contexto: dict) -> ResultadoRecompute:
     ``finalizados`` y ``tasa_resolucion`` (tolerancia 0.1) contra
     ``publicado["kpis"]``; cada campo que coincide suma a ``cubiertos`` y cada
     diferencia queda en ``discrepancias`` como ``campo``, ``publicado`` y
-    ``recalculado``.
+    ``recalculado``. El detalle del recuento (incluidas las filas sin
+    ``Nro Reclamo``) está disponible en :func:`recontar`.
     """
     if not isinstance(contexto, dict) or not contexto.get("local_sources"):
         return ResultadoRecompute(
@@ -156,16 +208,15 @@ def verificar_reclamos(publicado: dict, contexto: dict) -> ResultadoRecompute:
                 no_ejecutado=f"falta el archivo {nombre} en local_sources",
             )
     try:
-        pendientes, finalizados = _contar_archivos(carpeta)
+        propios = recontar(carpeta)
     except ValueError as exc:
         return ResultadoRecompute(CHECK, set(), [], no_ejecutado=str(exc))
 
-    total = pendientes + finalizados
     recalculados = {
-        "total": total,
-        "pendientes": pendientes,
-        "finalizados": finalizados,
-        "tasa_resolucion": round(finalizados / total * 100, 1) if total else 0.0,
+        "total": propios["total"],
+        "pendientes": propios["pendientes"],
+        "finalizados": propios["finalizados"],
+        "tasa_resolucion": propios["tasa_resolucion"],
     }
     cubiertos = set()
     discrepancias = []
