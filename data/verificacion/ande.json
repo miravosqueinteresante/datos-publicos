@@ -1,0 +1,49 @@
+{
+  "dataset": "www/datos/ande-indicadores.json",
+  "sha256_dato": "994152a931d9e12b60b9958afddd1782c85168754e012b78f171a3e50a487623",
+  "verificado_en": "2026-12-18T17:52:47Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [
+    {
+      "url": "https://www.ande.gov.py/finanzas/BAGP%202025%20ANDE.pdf",
+      "sha256": "117a360c5219bf346a095406585a49627d1cb96ade8b7efeb7bd73042deb9d7b",
+      "bytes": 1914299,
+      "obtenido_en": "2026-12-18T17:52:47Z"
+    },
+    {
+      "url": "https://www.ande.gov.py/docs/tarifas/PLIEGO21.pdf",
+      "sha256": "356e259c59c50e1de645d99729795e8df4832099601451fffdc99f27cc0aae8a",
+      "bytes": 865665,
+      "obtenido_en": "2026-12-18T17:52:47Z"
+    },
+    {
+      "url": "https://www.ande.gov.py/documentos_contables/747/ande_-_compilacion_estadistica_2000-2020.pdf",
+      "sha256": "3ec84b563bc2d6c7871a625581bf123ff2877168e88694b12f5bcf58b49bfeb4",
+      "bytes": 3571806,
+      "obtenido_en": "2026-12-18T17:52:47Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "N1-schema",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "75 registros"
+    },
+    {
+      "id": "N3-valores-oficiales-ande",
+      "nivel": "N3",
+      "resultado": "ok",
+      "detalle": "7/7 coinciden"
+    }
+  ],
+  "resumen": {
+    "registros": 75,
+    "estados": {
+      "extraido": 65,
+      "revisado": 3,
+      "verificado": 7
+    }
+  },
+  "motivos": {}
+}
