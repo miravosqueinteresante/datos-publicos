@@ -12,7 +12,7 @@ import io
 import urllib.request
 from collections import defaultdict
 from collections.abc import Callable
-from datetime import datetime
+from datetime import date, datetime
 
 from verification.model import ResultadoRecompute
 
@@ -131,6 +131,13 @@ def verificar_itaipu(
     puede parsear, devuelve ``no_ejecutado`` con el motivo. Cada registro
     contrastable suma su id a ``cubiertos`` si coincide o a ``discrepancias``
     (con ``id``, ``publicado`` y ``esperado``) si se aleja más de la tolerancia.
+
+    El año en curso se excluye de la comparación (ruling R19): el JSON
+    publicado viene de la corrida anterior y el CSV del ONS sigue sumando horas,
+    así que el agregado parcial del año jamás coincidiría y marcaría un falso
+    positivo. Esos registros quedan sin cubrir (ni ascenso de estado ni
+    ``en_conflicto``); los años cerrados se comparan como siempre y los
+    invariantes N2 siguen aplicando a todos los años.
     """
     if not isinstance(contexto, dict) or not isinstance(contexto.get("ons_csv"), str):
         return ResultadoRecompute(
@@ -143,11 +150,12 @@ def verificar_itaipu(
             CHECK, set(), [], no_ejecutado=f"CSV del ONS inválido: {exc}"
         )
 
+    anio_en_curso = date.today().year
     cubiertos = set()
     discrepancias = []
     for registro in records:
         anio = _anio(registro)
-        if anio is None:
+        if anio is None or anio == anio_en_curso:
             continue
         esperado = esperados.get((registro.get("indicador"), anio))
         if esperado is None:
