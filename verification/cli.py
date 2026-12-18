@@ -7,10 +7,11 @@ Uso:
   reclamos reconta solo con ``--local-sources``). No ejecuta N4. Sale 1 solo
   si hay una falla bloqueante (o una discrepancia N3) y 0 si no.
 - ``python -m verification --offline``: valida todos los datasets sin
-  descargar fuentes. Los de registros pasan por N1 estructural; los objetos
-  municipales, por sus chequeos de sumas internas e integridad referencial, y
-  además se contrasta su manifiesto local (ausente = ``no_ejecutado``, hash
-  distinto = ``falla``).
+  descargar fuentes ni ejecutar N3. Los de registros pasan por N1 estructural
+  e invariantes N2; los objetos municipales, por sus chequeos de sumas
+  internas e integridad referencial; y en todos los casos se contrasta el
+  manifiesto local con el JSON (ausente = ``no_ejecutado``, que no bloquea;
+  hash o resumen distintos = ``falla``).
 - ``python -m verification --dataset NOMBRE --write-manifest``: verifica un
   objeto y escribe ``data/verificacion/<dataset>.json`` con el hash del dato y
   los checks ejecutados.
@@ -263,11 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"no se pudo leer {nombre}: {exc}", file=sys.stderr)
             return 2
         hallazgos = chequeos_offline(spec, obj)
-        if (
-            not args.offline
-            and not args.write_manifest
-            and spec.formato == FORMATO_REGISTROS
-        ):
+        if spec.formato == FORMATO_REGISTROS:
             hallazgos += invariantes(nombre, obj)
 
         recomputes = _recomputes_disponibles(nombre, obj, args)
@@ -292,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
 
-        if args.offline and spec.formato == FORMATO_OBJETO:
+        if args.offline:
             hallazgos += verificar_offline(spec, _ruta_dato(spec), MANIFIESTOS_DIR)
 
         bloqueantes += sum(1 for h in hallazgos if h.resultado == FALLA) + discrepancias

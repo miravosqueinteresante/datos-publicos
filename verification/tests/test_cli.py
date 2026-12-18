@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from unittest import mock
 
 from verification.cli import main
-from verification.datasets import DATASETS
+from verification.datasets import DATASETS, DatasetSpec
 from verification.manifiesto import sha256_archivo
 from verification.model import ResultadoRecompute
 
@@ -210,12 +210,55 @@ class TestCLI(unittest.TestCase):
             self.assertEqual(main(["--dataset", "ande-mvp"]), 1)
 
     def test_offline_no_descarga_ni_ejecuta_n3(self):
-        with mock.patch("verification.cli.descargar_csv") as descarga, \
-                mock.patch("verification.cli.invariantes") as invariantes_mock, \
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("verification.cli.MANIFIESTOS_DIR", d), \
+                mock.patch("verification.cli.descargar_csv") as descarga, \
+                mock.patch("verification.cli.verificar_reclamos") as recuento, \
                 redirect_stdout(io.StringIO()):
             self.assertEqual(main(["--offline", "--dataset", "itaipu"]), 0)
         descarga.assert_not_called()
-        invariantes_mock.assert_not_called()
+        recuento.assert_not_called()
+
+    def test_offline_ejecuta_invariantes_en_registros(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("verification.cli.MANIFIESTOS_DIR", d), \
+                mock.patch("verification.cli.invariantes", return_value=[]) as inv, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--offline", "--dataset", "itaipu"]), 0)
+        inv.assert_called_once()
+
+    def test_offline_detecta_json_de_registros_modificado(self):
+        with tempfile.TemporaryDirectory() as d:
+            datos = os.path.join(d, "itaipu.json")
+            with open(datos, "w", encoding="utf-8") as archivo:
+                json.dump([], archivo)
+            base = os.path.join(d, "verificacion")
+            os.makedirs(base)
+            manifiesto = {
+                "dataset": datos,
+                "sha256_dato": sha256_archivo(datos),
+                "resumen": {"registros": 0, "estados": {}},
+                "motivos": {},
+            }
+            with open(
+                os.path.join(base, "itaipu.json"), "w", encoding="utf-8"
+            ) as archivo:
+                json.dump(manifiesto, archivo)
+            spec = DatasetSpec("itaipu", datos, "registros")
+            with open(datos, "w", encoding="utf-8") as archivo:
+                json.dump([{"id": "x", "valor": 1}], archivo)
+            with mock.patch("verification.cli.cargar", return_value=(spec, [])), \
+                    mock.patch("verification.cli.MANIFIESTOS_DIR", base), \
+                    redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--offline", "--dataset", "itaipu"]), 1)
+
+    def test_offline_registros_sin_manifiesto_no_bloquea(self):
+        buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("verification.cli.MANIFIESTOS_DIR", d):
+            with redirect_stdout(buf):
+                self.assertEqual(main(["--offline", "--dataset", "itaipu"]), 0)
+        self.assertIn("no ejecutado", buf.getvalue())
 
     def test_en_linea_reclamos_sin_fuentes_locales_es_no_ejecutado(self):
         buf = io.StringIO()

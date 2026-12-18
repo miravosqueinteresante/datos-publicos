@@ -170,7 +170,7 @@ fuentes) corre en los workflows de actualización y en una auditoría semanal.
 | Falla N1 o N2 | Registro `requiere_revision` con motivo | Sí |
 | N3 discrepa | Registro `en_conflicto` con motivo | Sí |
 | N3 no se puede ejecutar (fuente caída, timeout, 403) | Check `no_ejecutado` con motivo; el registro conserva el máximo estado demostrado por los checks que sí corrieron (nunca se asciende) | No |
-| N4: URL inalcanzable o hash distinto | Se registra en el manifiesto como evidencia; la auditoría semanal lo reporta | No |
+| N4: URL inalcanzable o hash distinto | Se registra en el manifiesto de la corrida del conector como evidencia; la auditoría semanal no vuelve a consultar las URLs | No |
 
 Fundamento: una caída transitoria de un sitio oficial no debe detener las actualizaciones ni marcar datos correctos como dudosos; pero tampoco puede convertir un dato en `verificado` sin evidencia. Un hash distinto indica que la fuente cambió, no que el dato publicado sea incorrecto: se reporta para revisión, no se bloquea.
 

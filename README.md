@@ -39,7 +39,7 @@ Cada registro lleva: `id`, `entidad`, `entidad_id`, `indicador`, `valor`, `unida
 Cada dato publicado pasa por `python -m verification` antes de publicarse:
 
 ```bash
-python -m verification            # auditoría en línea (N1–N3 y evidencia N4)
+python -m verification            # auditoría en línea (N1–N3)
 python -m verification --offline  # sin descargar fuentes (lo que corre en deploy)
 ```
 
