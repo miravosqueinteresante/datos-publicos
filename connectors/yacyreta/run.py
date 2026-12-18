@@ -4,6 +4,8 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 from connectors.yacyreta import connector
 from connectors.yacyreta.curados import CURADOS
+from verification.fuentes import evidencia_url
+from verification.pipeline import verificar_y_publicar
 OUT = os.path.join("www", "datos", "yacyreta-indicadores.json")
 def main():
     print("Yacyretá connector: descubriendo anuales y meses EBY...")
@@ -24,10 +26,13 @@ def main():
         norm = connector.normalize(months, annuals)
         recs = connector.build(norm)
     recs += CURADOS
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    connector.store(recs, OUT)
+    urls = sorted({r["url"] for r in recs if r.get("url")})
+    manifiesto = verificar_y_publicar(
+        "yacyreta", recs, OUT, fuentes=[evidencia_url(u) for u in urls]
+    )
     print(f"Yacyretá connector: {len(recs)} indicadores -> {OUT}")
-    for r in recs:
-        print(f"  {r['indicador']}: {r['valor']:.1f} {r['unidad']} ({r['fecha_inicio'][:4]}) [{r['estado_verificacion']}]")
+    for check in manifiesto["checks"]:
+        print(f"  {check['id']}: {check['resultado']}")
+    print(f"  estados: {manifiesto['resumen']['estados']}")
 if __name__ == "__main__":
     main()
