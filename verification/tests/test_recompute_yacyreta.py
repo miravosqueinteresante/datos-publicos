@@ -16,3 +16,8 @@ class TestYacyreta(unittest.TestCase):
     def test_detecta_valor_alterado(self):
         r = verificar_yacyreta([rec(2019, 99.0)], {})
         self.assertEqual(r.discrepancias[0]["id"], "yacyreta-generacion_total-2019")
+
+    def test_sin_registros_contrastables_no_ejecutado(self):
+        r = verificar_yacyreta([rec(2015, 1.0)], {})
+        self.assertIsNotNone(r.no_ejecutado)
+        self.assertEqual(r.cubiertos, set())

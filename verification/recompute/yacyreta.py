@@ -55,17 +55,21 @@ def verificar_yacyreta(
     Solo se consideran registros cuyo indicador es ``generacion_total`` y cuyo
     año figura en el fixture. Cada uno suma su id a ``cubiertos`` si coincide o
     a ``discrepancias`` (con ``id``, ``publicado`` y ``esperado``) si se aleja
-    más de la tolerancia relativa.
+    más de la tolerancia relativa. Si ningún registro es contrastable, el
+    recálculo queda ``no_ejecutado`` para que el manifiesto no informe un falso
+    ``ok``.
     """
     anuales = _cargar_fixture()
     cubiertos = set()
     discrepancias = []
+    hubo_registros = False
     for registro in records:
         if registro.get("indicador") != "generacion_total":
             continue
         anio = _anio(registro)
         if anio is None or anio not in anuales:
             continue
+        hubo_registros = True
         esperado = anuales[anio]
         publicado = registro.get("valor")
         if _coincide(publicado, esperado):
@@ -74,4 +78,11 @@ def verificar_yacyreta(
             discrepancias.append(
                 {"id": registro.get("id"), "publicado": publicado, "esperado": esperado}
             )
+    if not hubo_registros:
+        return ResultadoRecompute(
+            CHECK,
+            set(),
+            [],
+            no_ejecutado="sin registros de generacion_total con año documentado",
+        )
     return ResultadoRecompute(CHECK, cubiertos, discrepancias)
