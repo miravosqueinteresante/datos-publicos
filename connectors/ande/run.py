@@ -6,7 +6,9 @@ _root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 if _root not in sys.path:
     sys.path.insert(0, _root)
 
-from connectors.ande import connector, curados, validators
+from connectors.ande import connector, curados
+from verification.fuentes import evidencia_contenido
+from verification.pipeline import verificar_y_publicar
 
 SOURCES = {
     "bagp": "https://www.ande.gov.py/finanzas/BAGP%202025%20ANDE.pdf",
@@ -33,6 +35,7 @@ MVP_INDICATORS = [
 
 
 def _download(name, url):
+    """Descarga ``url`` a la caché local y devuelve ``(ruta, bytes)``."""
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, name + ".pdf")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -40,7 +43,7 @@ def _download(name, url):
         data = r.read()
     with open(path, "wb") as f:
         f.write(data)
-    return path
+    return path, data
 
 
 def _filter_mvp(recs):
@@ -49,21 +52,17 @@ def _filter_mvp(recs):
 
 def main(mvp=False):
     recs = []
+    datos = {}
     for name, url in SOURCES.items():
-        path = _download(name, url)
+        path, data = _download(name, url)
+        datos[url] = data
         if name == "compilacion":
             recs += connector.run_compilacion(path, url)
         else:
             recs += connector.run_pdf(path, url)
     recs += curados.CURADOS
-    errs = validators.validate_invariants(recs)
-    for e in errs:
-        print(f"WARN invariante: {e}")
-    if errs:
-        for r in recs:
-            r["estado_verificacion"] = "requiere_revision"
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    connector.store(recs, OUT)
+    fuentes = [evidencia_contenido(url, datos[url]) for url in SOURCES.values()]
+    verificar_y_publicar("ande", recs, OUT, fuentes=fuentes)
     print(f"ANDE connector: {len(recs)} indicadores -> {OUT}")
     for r in recs:
         print(f"  {r['indicador']}: {r['valor']} {r['unidad']} [{r['estado_verificacion']}]")

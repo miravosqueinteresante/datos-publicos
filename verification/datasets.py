@@ -19,7 +19,8 @@ class DatasetSpec:
     """Metadatos de verificación de un dataset publicado.
 
     ``invariantes`` nombra los invariantes N2 aplicables, ``recompute`` es la
-    función de recálculo N3 (o ``None`` si el dataset no se recalcula),
+    función de recálculo N3, el nombre con que figura en ``RECOMPUTES`` (o
+    ``None`` si el dataset no se recalcula),
     ``fuente_urls`` las fuentes oficiales de las que se deriva, ``derivado_de``
     el dataset del que hereda la verificación y ``local`` indica que la fuente
     vive fuera del repositorio (datasets municipales).
@@ -29,14 +30,14 @@ class DatasetSpec:
     ruta: str
     formato: str
     invariantes: tuple[str, ...] = ()
-    recompute: Callable | None = None
+    recompute: Callable | str | None = None
     fuente_urls: tuple[str, ...] = ()
     derivado_de: str | None = None
     local: bool = False
 
 
 DATASETS = {
-    "ande": DatasetSpec("ande", "www/datos/ande-indicadores.json", "registros"),
+    "ande": DatasetSpec("ande", "www/datos/ande-indicadores.json", "registros", recompute="ande"),
     "ande-mvp": DatasetSpec("ande-mvp", "www/datos/ande-indicadores-mvp.json", "registros"),
     "itaipu": DatasetSpec("itaipu", "www/datos/itaipu-indicadores.json", "registros"),
     "yacyreta": DatasetSpec("yacyreta", "www/datos/yacyreta-indicadores.json", "registros"),

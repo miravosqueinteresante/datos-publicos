@@ -205,12 +205,16 @@ def construir_manifiesto(
     hallazgos: list[Hallazgo],
     recomputes: list[ResultadoRecompute],
     fuentes: list[dict],
+    *,
+    motivos: dict[str, list[str]] | None = None,
 ) -> dict:
     """Arma el manifiesto de evidencia de ``dataset`` según el spec §5.3.
 
     ``data_path`` es el JSON publicado cuyo hash se registra y ``records`` los
     registros ya verificados (con ``estado_verificacion`` asignado).
-    ``fuentes`` son las evidencias N4 de las fuentes ya descargadas.
+    ``fuentes`` son las evidencias N4 de las fuentes ya descargadas. Si se da
+    ``motivos`` se usa tal cual (el pipeline lo obtiene de ``asignar_estados``,
+    única fuente de verdad); si no, se derivan de ``records``.
     """
     return {
         "dataset": dataset.ruta,
@@ -220,7 +224,7 @@ def construir_manifiesto(
         "fuentes": [dict(fuente) for fuente in fuentes],
         "checks": _checks(hallazgos, recomputes, len(records)),
         "resumen": {"registros": len(records), "estados": _contar_estados(records)},
-        "motivos": _motivos(records, hallazgos, recomputes),
+        "motivos": dict(motivos) if motivos is not None else _motivos(records, hallazgos, recomputes),
     }
 
 
