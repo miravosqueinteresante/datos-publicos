@@ -27,3 +27,12 @@ class TestFuentes(unittest.TestCase):
             e = evidencia_local(p)
             self.assertEqual(e["archivo"], "f.pdf")
             self.assertEqual(e["sha256"], SHA_ABC)
+
+    def test_local_error_no_filtra_ruta(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "no-existe.pdf")
+            e = evidencia_local(p)
+            self.assertIn("FileNotFoundError", e["error"])
+            self.assertNotIn(os.path.basename(d), e["error"])
+            self.assertEqual(e["archivo"], "no-existe.pdf")
+            self.assertNotIn("sha256", e)

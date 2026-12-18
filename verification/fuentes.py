@@ -84,7 +84,13 @@ def evidencia_local(path: str) -> dict:
                 digest.update(bloque)
                 total += len(bloque)
     except Exception as e:  # noqa: BLE001 - una fuente ilegible es evidencia, no error
-        return {"archivo": archivo, "error": f"{type(e).__name__}: {e}", "obtenido_en": obtenido_en}
+        # OSError incluye la ruta en su mensaje: se conserva solo el motivo para
+        # no persistir rutas del usuario en el manifiesto.
+        if isinstance(e, OSError):
+            mensaje = f"{type(e).__name__}: {e.strerror or 'error de archivo'}"
+        else:
+            mensaje = f"{type(e).__name__}: {e}"
+        return {"archivo": archivo, "error": mensaje, "obtenido_en": obtenido_en}
     return {
         "archivo": archivo,
         "sha256": digest.hexdigest(),
