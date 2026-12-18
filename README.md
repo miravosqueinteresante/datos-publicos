@@ -62,7 +62,9 @@ Registro `connectors/ande/entidades.json` con IDs canónicos: `ande`, `itaipu`, 
 ## Automatización
 
 - `actualizar-ande` / `actualizar-itaipu` (diario) / `actualizar-yacyreta` (mensual) — `permissions: contents: write`, cron + `workflow_dispatch`, tests → run → commit/push `www/datos/*.json`
-- `deploy-pages` — `actions/deploy-pages@v4` publica `www/` (sitemap, og-image, canonical)
+- `deploy-pages` — `actions/deploy-pages@v4` publica `www/` (sitemap, og-image, canonical); corre las suites y `--offline` antes de publicar
+- `verificar-pr` — en cada Pull Request: suites completas + `python -m verification --offline`
+- `auditar-datos` (semanal) — verificación en línea N1–N3 de todos los datasets, sin commits
 - `dependabot.yml` — pip + Actions mensual
 - Seguridad: `esc()` en `www/*.html`, `timeout=60` en `fetch`, sin secretos expuestos
 
