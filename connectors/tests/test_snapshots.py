@@ -8,7 +8,7 @@ class TestSnapshots(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(len(_load("www/datos/ande-indicadores.json")),75)
         self.assertEqual(len(_load("www/datos/itaipu-indicadores.json")),135)
-        self.assertEqual(len(_load("www/datos/yacyreta-indicadores.json")),7)
+        self.assertEqual(len(_load("www/datos/yacyreta-indicadores.json")),14)
     def test_key_values(self):
         ande=_load("www/datos/ande-indicadores.json")
         v=next(r["valor"] for r in ande if r["indicador"]=="perdidas_distribucion")
