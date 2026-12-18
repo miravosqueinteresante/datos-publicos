@@ -13,6 +13,24 @@ def _manifiesto(ruta):
         return json.load(archivo)
 
 
+def _registro_itaipu(indicador, valor):
+    """Registro sintético de Itaipú que pasa N1 (schema completo del maestro)."""
+    return {
+        "id": f"itaipu-{indicador}-2020",
+        "entidad": "Itaipú",
+        "indicador": indicador,
+        "valor": valor,
+        "unidad": "GWh",
+        "fecha_inicio": "2020-01-01",
+        "fecha_fin": "2020-12-31",
+        "fuente": "ONS",
+        "url": "https://example.test/ons.csv",
+        "fecha_extraccion": "2020-12-31",
+        "metodo_extraccion": "csv",
+        "estado_verificacion": "verificado",
+    }
+
+
 class TestCLI(unittest.TestCase):
     def test_registro_de_ocho_datasets(self):
         self.assertEqual(sorted(DATASETS), sorted([
@@ -151,3 +169,56 @@ class TestCLI(unittest.TestCase):
                     1,
                 )
             self.assertFalse(os.path.exists(os.path.join(d, "reclamos.json")))
+
+    def test_en_linea_itaipu_descarga_csv_y_ejecuta_n3(self):
+        with open(
+            "verification/fixtures/itaipu_ons.csv", encoding="utf-8"
+        ) as archivo:
+            csv_text = archivo.read()
+        registros = [
+            _registro_itaipu("generacion_total", 2.0),
+            _registro_itaipu("generacion_sector_60hz", 1.2),
+            _registro_itaipu("generacion_sector_50hz", 0.8),
+            _registro_itaipu("suministro_brasil", 1.4),
+            _registro_itaipu("suministro_paraguay", 0.6),
+        ]
+        buf = io.StringIO()
+        with mock.patch(
+            "verification.cli.cargar", return_value=(DATASETS["itaipu"], registros)
+        ), mock.patch(
+            "verification.cli.descargar_csv", return_value=csv_text
+        ) as descarga, redirect_stdout(buf):
+            self.assertEqual(main(["--dataset", "itaipu"]), 0)
+        descarga.assert_called_once()
+        self.assertIn("itaipu: ok", buf.getvalue())
+
+    def test_en_linea_itaipu_sin_red_es_no_ejecutado(self):
+        buf = io.StringIO()
+        with mock.patch(
+            "verification.cli.descargar_csv", side_effect=OSError("sin red")
+        ), redirect_stdout(buf):
+            self.assertEqual(main(["--dataset", "itaipu"]), 0)
+        self.assertIn("no ejecutado", buf.getvalue())
+        self.assertIn("sin red", buf.getvalue())
+
+    def test_en_linea_con_falla_bloqueante_sale_1(self):
+        registros = [{"id": "repetido"}, {"id": "repetido"}]
+        with mock.patch(
+            "verification.cli.cargar",
+            return_value=(DATASETS["ande-mvp"], registros),
+        ), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--dataset", "ande-mvp"]), 1)
+
+    def test_offline_no_descarga_ni_ejecuta_n3(self):
+        with mock.patch("verification.cli.descargar_csv") as descarga, \
+                mock.patch("verification.cli.invariantes") as invariantes_mock, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["--offline", "--dataset", "itaipu"]), 0)
+        descarga.assert_not_called()
+        invariantes_mock.assert_not_called()
+
+    def test_en_linea_reclamos_sin_fuentes_locales_es_no_ejecutado(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(main(["--dataset", "reclamos"]), 0)
+        self.assertIn("no ejecutado", buf.getvalue())

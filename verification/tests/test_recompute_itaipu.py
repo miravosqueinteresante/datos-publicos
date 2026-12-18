@@ -1,5 +1,5 @@
 import unittest
-from verification.recompute.itaipu import recomputar, verificar_itaipu
+from verification.recompute.itaipu import descargar_csv, recomputar, verificar_itaipu
 
 CSV = open("verification/fixtures/itaipu_ons.csv", encoding="utf-8").read()
 
@@ -36,3 +36,15 @@ class TestItaipu(unittest.TestCase):
 
     def test_sin_csv_no_ejecutado(self):
         self.assertIsNotNone(verificar_itaipu(RECORDS, {}).no_ejecutado)
+
+    def test_descargar_csv_usa_el_fetcher_inyectado(self):
+        self.assertEqual(
+            descargar_csv(fetcher=lambda url: b"din_instante;val_itaipu_total\n"),
+            "din_instante;val_itaipu_total\n",
+        )
+
+    def test_descargar_csv_propaga_el_error_de_red(self):
+        def falla(url):
+            raise OSError("sin red")
+        with self.assertRaises(OSError):
+            descargar_csv(fetcher=falla)

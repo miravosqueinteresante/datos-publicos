@@ -9,13 +9,19 @@ relativa. Si el CSV falta o no se puede parsear, el chequeo queda
 
 import csv
 import io
+import urllib.request
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import datetime
 
 from verification.model import ResultadoRecompute
 
 CHECK = "N3-recalculo-itaipu"
 TOLERANCIA_RELATIVA = 0.005
+ONS_CSV_URL = (
+    "https://ons-aws-prod-opendata.s3.amazonaws.com/"
+    "dataset/geracao_itaipu/GERACAO_ITAIPU.csv"
+)
 
 # Columna del CSV del ONS -> indicador publicado.
 COLUMNAS = {
@@ -28,6 +34,27 @@ COLUMNA_INSTANTE = "din_instante"
 COLUMNA_50HZ = "val_itaipu_50hz"
 COLUMNA_50HZ_BR = "val_itaipu_50hz_br"
 COLUMNAS_REQUERIDAS = (COLUMNA_INSTANTE, *COLUMNAS, COLUMNA_50HZ_BR)
+
+
+def descargar_csv(
+    url: str = ONS_CSV_URL,
+    fetcher: Callable[[str], bytes | str] | None = None,
+    timeout: int = 120,
+) -> str:
+    """Descarga el CSV del ONS y devuelve su texto.
+
+    ``fetcher`` inyecta la descarga (tests) sin tocar la red; por defecto se usa
+    ``urllib.request.urlopen`` con ``timeout`` segundos. No captura errores: una
+    falla de red se propaga al llamador, que decide cómo reportarla (la CLI la
+    convierte en ``no_ejecutado``).
+    """
+    if fetcher is not None:
+        data = fetcher(url)
+    else:
+        solicitud = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(solicitud, timeout=timeout) as respuesta:
+            data = respuesta.read()
+    return data.decode("utf-8") if isinstance(data, bytes) else data
 
 
 def recomputar(csv_text: str) -> dict[tuple[str, int], float]:

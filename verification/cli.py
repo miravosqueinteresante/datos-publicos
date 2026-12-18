@@ -2,6 +2,10 @@
 
 Uso:
 
+- ``python -m verification``: auditoría en línea. Corre N1 y N2 de cada
+  dataset y los recálculos N3 disponibles (Itaipú descarga el CSV del ONS;
+  reclamos reconta solo con ``--local-sources``). No ejecuta N4. Sale 1 solo
+  si hay una falla bloqueante (o una discrepancia N3) y 0 si no.
 - ``python -m verification --offline``: valida todos los datasets sin
   descargar fuentes. Los de registros pasan por N1 estructural; los objetos
   municipales, por sus chequeos de sumas internas e integridad referencial, y
@@ -26,13 +30,16 @@ from pathlib import Path
 from verification import __version__
 from verification.checks import chequeos_estructurales, chequeos_objeto
 from verification.datasets import DATASETS, RAIZ, cargar
+from verification.invariantes import invariantes
 from verification.manifiesto import (
     escribir_manifiesto,
     ruta_manifiesto,
     sha256_archivo,
     verificar_offline,
 )
-from verification.model import Hallazgo
+from verification.model import Hallazgo, ResultadoRecompute
+from verification.recompute import RECOMPUTES
+from verification.recompute.itaipu import CHECK as CHECK_ITAIPU, descargar_csv
 from verification.recompute.reclamos import verificar_reclamos
 
 FORMATO_REGISTROS = "registros"
@@ -59,6 +66,45 @@ def chequeos_offline(spec, obj):
     return [Hallazgo("formato", NIVEL, FALLA, f"formato desconocido: {spec.formato!r}")]
 
 
+def _recomputes_disponibles(nombre, obj, args):
+    """Recálculos N3 a ejecutar según el modo y el contexto disponible.
+
+    En línea (sin ``--offline`` ni ``--write-manifest``) se ejecutan los
+    recálculos del dataset con el contexto que se pueda obtener: el CSV del ONS
+    para Itaipú (una falla de red queda ``no_ejecutado``, nunca una traza) y la
+    carpeta local de reclamos solo si se indicó ``--local-sources``. Con
+    ``--offline`` o ``--write-manifest`` se conserva el comportamiento previo:
+    solo reclamos con ``--local-sources``.
+    """
+    en_linea = not args.offline and not args.write_manifest
+    if nombre == "reclamos":
+        if args.local_sources:
+            return [verificar_reclamos(obj, {"local_sources": args.local_sources})]
+        return [verificar_reclamos(obj, {})] if en_linea else []
+    if not en_linea:
+        return []
+    funcion = RECOMPUTES.get(nombre)
+    if funcion is None:
+        return []
+    contexto = None
+    if nombre == "itaipu":
+        try:
+            contexto = {"ons_csv": descargar_csv()}
+        except Exception as exc:  # noqa: BLE001 - la red nunca debe tumbar la auditoría
+            return [
+                ResultadoRecompute(
+                    CHECK_ITAIPU,
+                    set(),
+                    [],
+                    no_ejecutado=(
+                        "no se pudo descargar el CSV del ONS: "
+                        f"{type(exc).__name__}: {exc}"
+                    ),
+                )
+            ]
+    return [funcion(obj, contexto)]
+
+
 def _resumen(hallazgos, registros=None, recomputes=()):
     """Texto agregado de una línea para ``hallazgos`` y recálculos."""
     fallas = [h for h in hallazgos if h.resultado == FALLA]
@@ -73,10 +119,12 @@ def _resumen(hallazgos, registros=None, recomputes=()):
     )
     if discrepancias:
         return f"falla ({discrepancias} discrepancias N3)"
-    pendientes = [h for h in hallazgos if h.resultado == NO_EJECUTADO]
-    if pendientes:
-        motivos = "; ".join(sorted({h.detalle for h in pendientes}))
-        return f"no ejecutado ({motivos})"
+    motivos = sorted(
+        {h.detalle for h in hallazgos if h.resultado == NO_EJECUTADO}
+        | {r.no_ejecutado for r in recomputes if r.no_ejecutado is not None}
+    )
+    if motivos:
+        return f"no ejecutado ({'; '.join(motivos)})"
     if registros is not None:
         return f"ok ({registros} registros)"
     return "ok"
@@ -206,10 +254,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"--write-manifest solo aplica a datasets de objeto: {args.dataset}")
         return 2
 
-    if not args.offline and not args.write_manifest:
-        print("el modo en línea todavía no está implementado: use --offline")
-        return 2
-
     nombres = [args.dataset] if args.dataset else list(DATASETS)
     bloqueantes = 0
     for nombre in nombres:
@@ -219,12 +263,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"no se pudo leer {nombre}: {exc}", file=sys.stderr)
             return 2
         hallazgos = chequeos_offline(spec, obj)
+        if (
+            not args.offline
+            and not args.write_manifest
+            and spec.formato == FORMATO_REGISTROS
+        ):
+            hallazgos += invariantes(nombre, obj)
 
-        recomputes = []
-        if nombre == "reclamos" and args.local_sources:
-            recomputes.append(
-                verificar_reclamos(obj, {"local_sources": args.local_sources})
-            )
+        recomputes = _recomputes_disponibles(nombre, obj, args)
 
         fallas = sum(1 for h in hallazgos if h.resultado == FALLA)
         discrepancias = sum(
