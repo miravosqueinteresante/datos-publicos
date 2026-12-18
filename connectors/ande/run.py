@@ -1,5 +1,7 @@
+import json
 import os
 import sys
+import tempfile
 import urllib.request
 
 _root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -7,6 +9,7 @@ if _root not in sys.path:
     sys.path.insert(0, _root)
 
 from connectors.ande import connector, curados
+from verification.derivados import verificar_derivado
 from verification.fuentes import evidencia_contenido
 from verification.pipeline import verificar_y_publicar
 
@@ -67,9 +70,23 @@ def main(mvp=False):
     for r in recs:
         print(f"  {r['indicador']}: {r['valor']} {r['unidad']} [{r['estado_verificacion']}]")
     if mvp:
-        mvp_recs = _filter_mvp(recs)
+        # El MVP se deriva del ANDE ya verificado y publicado, no de ``recs``:
+        # así conserva los estados que asignó el pipeline.
+        with open(OUT, encoding="utf-8") as archivo:
+            publicados = json.load(archivo)
+        mvp_recs = _filter_mvp(publicados)
         os.makedirs(os.path.dirname(OUT_MVP), exist_ok=True)
-        connector.store(mvp_recs, OUT_MVP)
+        fd, candidato = tempfile.mkstemp(
+            dir=os.path.dirname(OUT_MVP), prefix="ande-indicadores-mvp.", suffix=".tmp"
+        )
+        os.close(fd)
+        try:
+            connector.store(mvp_recs, candidato)
+            verificar_derivado("ande-mvp", candidato, "ande")
+            os.replace(candidato, OUT_MVP)
+        finally:
+            if os.path.exists(candidato):
+                os.unlink(candidato)
         print(f"MVP: {len(mvp_recs)} indicadores -> {OUT_MVP}")
 
 
