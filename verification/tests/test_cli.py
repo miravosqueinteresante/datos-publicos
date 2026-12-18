@@ -4,7 +4,7 @@ from unittest import mock
 
 from verification.cli import main
 from verification.datasets import DATASETS, DatasetSpec
-from verification.manifiesto import sha256_archivo
+from verification.manifiesto import sha256_json
 from verification.model import ResultadoRecompute
 
 
@@ -85,7 +85,8 @@ class TestCLI(unittest.TestCase):
                 self.assertEqual(main(["--dataset", "grafo", "--write-manifest"]), 0)
             manifiesto = _manifiesto(os.path.join(d, "grafo.json"))
         self.assertEqual(manifiesto["dataset"], "www/datos/grafo.json")
-        self.assertEqual(manifiesto["sha256_dato"], sha256_archivo("www/datos/grafo.json"))
+        with open("www/datos/grafo.json", encoding="utf-8") as archivo:
+            self.assertEqual(manifiesto["sha256_dato"], sha256_json(json.load(archivo)))
         self.assertTrue(manifiesto["checks"])
         self.assertTrue(
             all(check["resultado"] == "ok" for check in manifiesto["checks"])
@@ -236,7 +237,7 @@ class TestCLI(unittest.TestCase):
             os.makedirs(base)
             manifiesto = {
                 "dataset": datos,
-                "sha256_dato": sha256_archivo(datos),
+                "sha256_dato": sha256_json([]),
                 "resumen": {"registros": 0, "estados": {}},
                 "motivos": {},
             }

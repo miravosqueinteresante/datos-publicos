@@ -1,7 +1,7 @@
 import json, os, tempfile, unittest
 from verification.datasets import DatasetSpec
 from verification.manifiesto import (construir_manifiesto, escribir_manifiesto,
-                                     leer_manifiesto, verificar_offline)
+                                     leer_manifiesto, sha256_json, verificar_offline)
 
 SPEC = DatasetSpec("prueba", "datos.json", "registros")
 
@@ -42,6 +42,23 @@ class TestManifiesto(unittest.TestCase):
             json.dump(datos(valor=99.0), f)
         hs = verificar_offline(SPEC, self.data, self.base)
         self.assertTrue(any(h.resultado == "falla" and "hash" in h.detalle for h in hs))
+
+    def test_offline_ignora_indentacion_y_fin_de_linea(self):
+        self._manifest()
+        with open(self.data, "w", encoding="utf-8", newline="\r\n") as f:
+            json.dump(datos(), f, indent=4, sort_keys=True)
+        hs = verificar_offline(SPEC, self.data, self.base)
+        self.assertEqual([h for h in hs if h.resultado == "falla"], [])
+
+    def test_offline_detecta_cambio_de_contenido(self):
+        self._manifest()
+        with open(self.data, "w", encoding="utf-8") as f:
+            json.dump(datos(valor=99.0), f, indent=4)
+        hs = verificar_offline(SPEC, self.data, self.base)
+        self.assertTrue(any(h.resultado == "falla" and "hash" in h.detalle for h in hs))
+
+    def test_sha256_json_no_depende_del_orden_de_claves(self):
+        self.assertEqual(sha256_json({"a": 1, "b": 2}), sha256_json({"b": 2, "a": 1}))
 
     def test_offline_manifiesto_ausente_es_no_ejecutado(self):
         hs = verificar_offline(SPEC, self.data, self.base)

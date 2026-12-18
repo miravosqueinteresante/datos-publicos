@@ -1,7 +1,7 @@
 {
   "dataset": "www/datos/grafo.json",
-  "sha256_dato": "f705df28f76005fb6cbe37229e6d4ebf0456f3a61348c714282b3896495236fc",
-  "verificado_en": "2026-12-18T15:59:21Z",
+  "sha256_dato": "3dea9bad7d760a868e5c8f2a2f48ac38d1b5eb34ad185604df851eb1abe6456e",
+  "verificado_en": "2026-12-18T17:24:02Z",
   "herramienta": "verification 0.1.0",
   "fuentes": [],
   "checks": [

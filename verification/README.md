@@ -43,6 +43,10 @@ N3 no sobrescribe el JSON publicado (el sitio conserva la última versión buena
 y no escribe el manifiesto. `deploy-pages` corre `--offline`: si un manifiesto
 no coincide con su JSON, no se publica.
 
+`sha256_dato` es el sha256 del contenido JSON canónico del archivo publicado
+(claves ordenadas, sin espacios), así que no depende de la indentación ni del
+fin de línea con que git lo haya guardado.
+
 ## Cómo correr
 
 Desde la raíz del repositorio:
@@ -73,7 +77,8 @@ python -m verification --dataset grafo --write-manifest
 - `--offline`: no descarga nada ni ejecuta N3. Los datasets de registros pasan
   por N1 y N2; los objetos municipales, por sus sumas internas e integridad
   referencial; y en todos los casos se contrasta el manifiesto local con el JSON
-  (ausente = `no_ejecutado`, que no bloquea; hash o resumen distintos = `falla`).
+  (ausente = `no_ejecutado`, que no bloquea; hash del contenido JSON canónico o
+  resumen distintos = `falla`).
 - `--write-manifest`: requiere `--dataset` y solo aplica a datasets de objeto.
   Si hay fallas no escribe nada.
 - Códigos de salida: `0` ok, `1` falla bloqueante, `2` uso inválido.
@@ -107,7 +112,8 @@ python -m verification --dataset grafo --write-manifest
 
 El manifiesto se commitea con el JSON regenerado. Si se olvida, `--offline` lo
 reporta como `no_ejecutado` y **no bloquea**; lo que sí falla es un manifiesto
-desactualizado (hash o resumen que no coinciden con el JSON), de forma visible:
+desactualizado (hash del contenido JSON canónico o resumen que no coinciden con
+el JSON), de forma visible:
 no se publican datos con evidencia vieja y el sitio no se rompe.
 
 Hoy existen los manifiestos de los 4 objetos municipales (`reclamos`,

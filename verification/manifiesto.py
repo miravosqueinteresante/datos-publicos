@@ -47,6 +47,16 @@ def sha256_archivo(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_json(obj: object) -> str:
+    """SHA-256 hexadecimal del contenido JSON canónico de ``obj``.
+
+    Serializa con claves ordenadas y sin espacios para que el hash dependa solo
+    del contenido y no de la indentación ni del fin de línea del archivo.
+    """
+    texto = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+
+
 def _ahora_utc() -> str:
     """Instante actual en UTC con formato ISO 8601 terminado en ``Z``."""
     return datetime.now(timezone.utc).strftime(FORMATO_UTC)
@@ -216,9 +226,11 @@ def construir_manifiesto(
     ``motivos`` se usa tal cual (el pipeline lo obtiene de ``asignar_estados``,
     única fuente de verdad); si no, se derivan de ``records``.
     """
+    with open(data_path, encoding="utf-8") as archivo:
+        dato = json.load(archivo)
     return {
         "dataset": dataset.ruta,
-        "sha256_dato": sha256_archivo(data_path),
+        "sha256_dato": sha256_json(dato),
         "verificado_en": _ahora_utc(),
         "herramienta": f"verification {__version__}",
         "fuentes": [dict(fuente) for fuente in fuentes],
@@ -290,7 +302,9 @@ def verificar_offline(
 
     hallazgos: list[Hallazgo] = []
 
-    sha = sha256_archivo(data_path)
+    with open(data_path, encoding="utf-8") as archivo:
+        dato = json.load(archivo)
+    sha = sha256_json(dato)
     esperado = manifiesto.get("sha256_dato")
     if sha != esperado:
         hallazgos.append(
@@ -302,8 +316,6 @@ def verificar_offline(
             )
         )
 
-    with open(data_path, encoding="utf-8") as archivo:
-        dato = json.load(archivo)
     resumen = manifiesto.get("resumen")
     resumen = resumen if isinstance(resumen, dict) else {}
 

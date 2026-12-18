@@ -1,7 +1,7 @@
 {
   "dataset": "www/datos/reclamos.json",
-  "sha256_dato": "ce163ee43c43cf07ee3fa4e13f079f47e1e91d0b7ac1333097b9074e7c89a9e7",
-  "verificado_en": "2026-12-18T15:59:16Z",
+  "sha256_dato": "f1a6a5b9240d306447fb0f87d62d0be8304dbde9592e5f07f166d6d1fa44d0b5",
+  "verificado_en": "2026-12-18T17:24:02Z",
   "herramienta": "verification 0.1.0",
   "fuentes": [],
   "checks": [

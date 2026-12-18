@@ -23,6 +23,7 @@ Sin ``--dataset`` se recorren los 8 datasets registrados.
 """
 
 import argparse
+import json
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -35,7 +36,7 @@ from verification.invariantes import invariantes
 from verification.manifiesto import (
     escribir_manifiesto,
     ruta_manifiesto,
-    sha256_archivo,
+    sha256_json,
     verificar_offline,
 )
 from verification.model import Hallazgo, ResultadoRecompute
@@ -205,9 +206,11 @@ def _checks_objeto(hallazgos, recomputes):
 
 def _manifiesto_objeto(spec, hallazgos, recomputes):
     """Manifiesto local de un dataset de objeto: hash del dato y checks."""
+    with open(_ruta_dato(spec), encoding="utf-8") as archivo:
+        dato = json.load(archivo)
     return {
         "dataset": spec.ruta,
-        "sha256_dato": sha256_archivo(_ruta_dato(spec)),
+        "sha256_dato": sha256_json(dato),
         "verificado_en": datetime.now(timezone.utc).strftime(FORMATO_UTC),
         "herramienta": f"verification {__version__}",
         "fuentes": [],

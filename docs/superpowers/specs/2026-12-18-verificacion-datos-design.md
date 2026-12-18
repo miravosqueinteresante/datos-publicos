@@ -105,6 +105,10 @@ indexados por `id`, para no inflar el esquema público.
 }
 ```
 
+`sha256_dato` es el sha256 del contenido JSON canónico del archivo publicado
+(claves ordenadas, sin espacios), de modo que no depende de la indentación ni
+del fin de línea con que se haya guardado.
+
 Regla de ruido: el manifiesto se commitea **solo cuando cambia el JSON publicado** o
 cambia el resultado de verificación. Los detalles de cada corrida van a stdout/artefacto de
 CI, no al repo.
@@ -189,7 +193,7 @@ Los datasets municipales no se pueden recalcular en CI (los XLSX viven fuera del
 python -m verification --dataset reclamos --local-sources "C:\...\Reclamos Municipalidad" --write-manifest
 ```
 
-El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo manifiesto existente coincida con su JSON: si se regenera un dataset y el manifiesto queda desactualizado, el deploy falla de forma visible; si el manifiesto falta, el dataset queda `no_ejecutado` y no bloquea (por diseño, para no frenar el bootstrap ni las corridas de conectores). Nunca deja el sitio roto. Para `grafo.json` (editado a mano) aplica el mismo flujo.
+El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo manifiesto existente coincida con su JSON: si se regenera un dataset y el manifiesto queda desactualizado, el deploy falla de forma visible; si el manifiesto falta, el dataset queda `no_ejecutado` y no bloquea (por diseño, para no frenar el bootstrap ni las corridas de conectores). Nunca deja el sitio roto. Para `grafo.json` (editado a mano) aplica el mismo flujo. El `sha256_dato` del manifiesto es el sha256 del contenido JSON canónico, independiente de la indentación y del fin de línea del archivo.
 
 ## 6. Enfoques considerados
 

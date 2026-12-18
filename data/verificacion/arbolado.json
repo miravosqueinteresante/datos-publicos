@@ -1,7 +1,7 @@
 {
   "dataset": "www/datos/arbolado.json",
-  "sha256_dato": "e30aa9fe5043440dc66e471f2cd401ecc3a9b4c18827c793bf070f0c98340f58",
-  "verificado_en": "2026-12-18T15:59:21Z",
+  "sha256_dato": "71de86cb01f37b6c8f535a45c10e1d0b2336dbd7b5a626c2fd7e7d83b5a9b170",
+  "verificado_en": "2026-12-18T17:24:02Z",
   "herramienta": "verification 0.1.0",
   "fuentes": [],
   "checks": [

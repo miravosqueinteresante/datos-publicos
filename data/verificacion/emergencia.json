@@ -1,7 +1,7 @@
 {
   "dataset": "www/datos/emergencia.json",
-  "sha256_dato": "d1cd99d101d28debd244098a256ccad9d936ee10e142190b861abeeb041d20cf",
-  "verificado_en": "2026-12-18T15:59:21Z",
+  "sha256_dato": "9d2da11c23b006b4840dee8006f06bd1516720879b183f65e79bb4853313df7f",
+  "verificado_en": "2026-12-18T17:24:02Z",
   "herramienta": "verification 0.1.0",
   "fuentes": [],
   "checks": [
