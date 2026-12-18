@@ -16,7 +16,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --upgrade pip
-      - run: python -m unittest connectors.itaipu.tests.test_extractor connectors.itaipu.tests.test_connector
+      - name: Ejecutar tests
+        run: |
+          python -m unittest discover -s connectors -t . -p "test_*.py"
+          python -m unittest discover -s verification -t . -p "test_*.py"
       - run: python connectors/itaipu/run.py
       - run: |
           git config user.name "github-actions[bot]"
@@ -24,7 +27,7 @@ jobs:
           if git diff --quiet www/datos/itaipu-indicadores.json; then
             echo "Sin cambios."
           else
-            git add www/datos/itaipu-indicadores.json
+            git add www/datos/itaipu-indicadores.json data/verificacion/itaipu.json
             git commit -m "datos itaipu $(date +%Y-%m-%d) [skip ci]"
             git push origin main
           fi

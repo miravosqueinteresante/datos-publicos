@@ -15,15 +15,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest connectors.yacyreta.tests.test_extractor
-      - run: python connectors/yacyreta/run.py || echo "yacyreta fallo"
+      - name: Ejecutar tests
+        run: |
+          python -m unittest discover -s connectors -t . -p "test_*.py"
+          python -m unittest discover -s verification -t . -p "test_*.py"
+      - run: python connectors/yacyreta/run.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git diff --quiet www/datos/yacyreta-indicadores.json; then
             echo "Sin cambios."
           else
-            git add www/datos/yacyreta-indicadores.json
+            git add www/datos/yacyreta-indicadores.json data/verificacion/yacyreta.json
             git commit -m "datos yacyreta $(date +%Y-%m-%d) [skip ci]"
             git push origin main
           fi
