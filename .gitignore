@@ -26,6 +26,7 @@ _site/
 # Otros temporales
 *.tmp
 *.log
+temp_*.html
 
 # Datos sin versionar (ZIP/descargas)
 data/_sin_versionar/
