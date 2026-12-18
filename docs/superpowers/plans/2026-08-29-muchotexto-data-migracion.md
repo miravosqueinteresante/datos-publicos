@@ -1,7 +1,7 @@
 # Plan de migración: Datos Públicos (DNCP/Municipalidad) → MuchoTexto Data
 
 **Fecha:** 2026-08-29
-**Estado:** Aprobado (diseño)
+**Estado:** Ejecutado (2026-12-17) · Fases 0–7 y 11 en producción; Fases 8–10 pendientes
 **Documento maestro:** `MUCHOTEXTO DATA - DOCUMENTO MAESTRO.md` (local, no versionado)
 **Alcance de esta sesión:** solo documento maestro + este plan. El código y el sitio se migran en fases posteriores.
 
@@ -26,7 +26,7 @@ laboratorio para diseñar la arquitectura de conectores.
 - [x] Eliminar `DATOS PÚBLICOS - DOCUMENTO MAESTRO DEL PROYECTO.pdf`.
 - [x] Crear `MUCHOTEXTO DATA - DOCUMENTO MAESTRO.md` (local, no versionado) a partir del borrador, con nota de pivot.
 - [x] Crear y commitear este plan en `docs/superpowers/plans/2026-08-29-muchotexto-data-migracion.md`.
-- [ ] Añadir `MUCHOTEXTO DATA - DOCUMENTO MAESTRO.md` a `.gitignore` para evitar commitearlo por error.
+- [x] Añadir `MUCHOTEXTO DATA - DOCUMENTO MAESTRO.md` a `.gitignore` para evitar commitearlo por error.
 
 ## Fase 1 — Borrar la identidad Municipalidad/DNCP
 **Sitio (`www/`):** `municipalidad.html`, `js/municipalidad.js`, `proveedores.html`, `js/proveedores.js`.
