@@ -63,6 +63,11 @@ extraer de PDF/HTML conservando URL + fecha de obtención (principio de trazabil
   brecha de trazabilidad para granularidad mensual.
 - **Clientes por categoría**: el BAGP 2025 trae la columna "Cantidad de Usuarios" por grupo, pero el
   conector solo publica el total (1.680.946). La desagregación por categoría queda para una 2ª pasada.
+- **Consumo total del SIN vs suma por categoría**: no son magnitudes comparables directamente. El
+  consumo total del SIN (**29.418,538 GWh**) incluye las pérdidas, mientras que la suma por categoría
+  es energía facturada (**21.919,31 GWh** sin exportación, con alumbrado público incluido). La
+  diferencia relativa (~25,5 %) se relaciona con `perdidas_totales` (24,40 %) mediante el invariante
+  `N2-consumo` de `verification/`, con tolerancia de ±2 puntos porcentuales.
 - **Fuente complementaria (no ANDE)**: el Viceministerio de Minas y Energía publica el Balance
   Energético Nacional (VMME-MOPC, PDF anual). Es candidato a un conector futuro, no fuente primaria de ANDE.
 
@@ -72,7 +77,7 @@ extraer de PDF/HTML conservando URL + fecha de obtención (principio de trazabil
 - Consumo total (SIN): **29.419 GWh** (29.418.538 MWh) — BAGP 2025, cuadro SIN
 - Demanda máxima (SIN): **5.280 MW** (15 dic 2025) — BAGP 2025, cuadro SIN
 - Factor de carga anual: **63,60%** — BAGP 2025, cuadro SIN
-- Pérdidas totales (año móvil, dic-2025): **24,40%** (distribución **21,89%**, transmisión 4,37%) — BAGP 2025
+- Pérdidas totales (año móvil, dic-2025): **24,40%** (distribución **20,03%**, transmisión 4,37%) — BAGP 2025
 - Clientes totales: **1.680.946** — BAGP 2025, cuadro Consumo por categoría
 - Consumo por categoría (GWh): Residencial 7.426 · Electrointensivas 5.465 · Otros 6.842 · Industrial 267 ·
   Gubernamental 443 · Muy alta tensión 253 · Alta tensión 886 · Diferencial 101 · Alumbrado público 236

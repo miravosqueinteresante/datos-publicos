@@ -1,0 +1,19 @@
+{
+  "dataset": "www/datos/arbolado.json",
+  "sha256_dato": "71de86cb01f37b6c8f535a45c10e1d0b2336dbd7b5a626c2fd7e7d83b5a9b170",
+  "verificado_en": "2026-12-18T17:24:02Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [],
+  "checks": [
+    {
+      "id": "N1-objeto",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "sin hallazgos"
+    }
+  ],
+  "resumen": {
+    "estados": {}
+  },
+  "motivos": {}
+}

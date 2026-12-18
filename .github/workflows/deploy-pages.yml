@@ -29,6 +29,15 @@ jobs:
         with:
           # workflow_run apunta al HEAD de main, que ya incluye el commit de datos.
           ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r verification/requirements.txt
+      - name: Compuerta de verificación offline
+        run: |
+          python -m unittest discover -s connectors -t . -p "test_*.py"
+          python -m unittest discover -s verification -t . -p "test_*.py"
+          python -m verification --offline
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -30,8 +30,9 @@ y el plan de migración (`docs/superpowers/plans/`) describen la arquitectura co
 ## Estructura de carpetas
 
 - `docs/` — documentación del proyecto; specs en `docs/superpowers/specs/`, planes en `docs/superpowers/plans/`, fichas de fuente en `docs/fuentes/`
-- `data/` — solo derivados: indicadores, series, metadatos y proveniencia (no descargas masivas)
+- `data/` — solo derivados: indicadores, series, metadatos y proveniencia (no descargas masivas); `data/verificacion/` guarda un manifiesto de evidencia por dataset
 - `connectors/` — un conector por fuente (`connectors/ande/`: connector, extractor, normalizer, validators, metadata)
+- `verification/` — verificador independiente de los datos publicados (N1 estructura, N2 invariantes, N3 recálculo, N4 evidencia) y CLI `python -m verification`; no importa `connectors/` ni `scripts/`
 - `scripts/` — pipeline genérico de conectores y generadores (Python)
 - `lab/` — web del laboratorio (GitHub Pages)
 - `www/` — web de la plataforma pública (GitHub Pages)
@@ -43,6 +44,7 @@ y el plan de migración (`docs/superpowers/plans/`) describen la arquitectura co
 - Archivos Markdown en español.
 - Proceso manual primero; automatizar (GitHub Actions) solo lo que ya se entiende y funciona.
 - Datos siempre con trazabilidad: fuente original, URL, fecha de obtención, proceso y limitaciones.
+- Todo dato publicado pasa por `python -m verification`; una falla N1/N2 o una discrepancia N3 impide sobrescribir el JSON publicado (ver `verification/README.md`).
 - No prometer en la web datos que no se puedan obtener en abierto.
 
 ## Flujo de trabajo

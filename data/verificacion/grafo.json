@@ -1,0 +1,19 @@
+{
+  "dataset": "www/datos/grafo.json",
+  "sha256_dato": "3dea9bad7d760a868e5c8f2a2f48ac38d1b5eb34ad185604df851eb1abe6456e",
+  "verificado_en": "2026-12-18T17:24:02Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [],
+  "checks": [
+    {
+      "id": "N1-objeto",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "sin hallazgos"
+    }
+  ],
+  "resumen": {
+    "estados": {}
+  },
+  "motivos": {}
+}

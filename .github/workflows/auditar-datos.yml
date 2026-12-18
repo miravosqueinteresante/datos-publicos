@@ -1,0 +1,30 @@
+name: Auditar datos
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade pip
+      - run: pip install pdfplumber
+      # N4 no se re-verifica acá: la evidencia de fuente queda en el manifiesto
+      # de cada corrida de conector, que descarga los bytes reales. Esta
+      # auditoría corre N1-N3 en línea y reporta el resultado en auditoria.txt.
+      - name: Auditar datos (N1-N3 en línea)
+        run: |
+          set -o pipefail
+          python -m verification 2>&1 | tee auditoria.txt
+      - name: Subir el informe de la auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria
+          path: auditoria.txt

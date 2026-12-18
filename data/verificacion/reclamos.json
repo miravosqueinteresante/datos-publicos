@@ -1,0 +1,25 @@
+{
+  "dataset": "www/datos/reclamos.json",
+  "sha256_dato": "f1a6a5b9240d306447fb0f87d62d0be8304dbde9592e5f07f166d6d1fa44d0b5",
+  "verificado_en": "2026-12-18T17:24:02Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [],
+  "checks": [
+    {
+      "id": "N1-objeto",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "sin hallazgos"
+    },
+    {
+      "id": "N3-recuento-reclamos",
+      "nivel": "N3",
+      "resultado": "ok",
+      "detalle": "4 campos coinciden"
+    }
+  ],
+  "resumen": {
+    "estados": {}
+  },
+  "motivos": {}
+}

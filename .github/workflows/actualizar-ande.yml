@@ -27,9 +27,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pdfplumber
+          pip install -r verification/requirements.txt
 
       - name: Ejecutar tests
-        run: python -m unittest connectors.ande.tests.test_curados connectors.ande.tests.test_extractor connectors.ande.tests.test_connector connectors.ande.tests.test_extractor_pdf connectors.ande.tests.test_normalizer connectors.ande.tests.test_validators connectors.ande.tests.test_connector_pdf
+        run: |
+          python -m unittest discover -s connectors -t . -p "test_*.py"
+          python -m unittest discover -s verification -t . -p "test_*.py"
 
       - name: Ejecutar conector ANDE
         run: python connectors/ande/run.py
@@ -42,7 +45,7 @@ jobs:
             echo "Sin cambios en datos."
           else
             echo "Datos actualizados. Haciendo commit y push..."
-            git add www/datos/ande-indicadores.json www/datos/ande-indicadores-mvp.json 2>/dev/null || git add www/datos/ande-indicadores.json
+            git add www/datos/ande-indicadores.json www/datos/ande-indicadores-mvp.json data/verificacion/ande.json data/verificacion/ande-mvp.json 2>/dev/null || git add www/datos/ande-indicadores.json data/verificacion/ande.json
             git commit -m "datos actualizados $(date +%Y-%m-%d) [skip ci]" || echo "nada para commitear"
             git push origin main || echo "push sin cambios"
           fi

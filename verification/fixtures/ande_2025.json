@@ -1,0 +1,9 @@
+{
+  "consumo_total": {"valor": 29419, "unidad": "GWh", "tol_rel": 0.001},
+  "demanda_maxima": {"valor": 5280, "unidad": "MW", "tol_rel": 0.001},
+  "factor_carga": {"valor": 63.6, "unidad": "%", "tol_rel": 0.001},
+  "perdidas_totales": {"valor": 24.4, "unidad": "%", "tol_rel": 0.001},
+  "perdidas_distribucion": {"valor": 20.03, "unidad": "%", "tol_rel": 0.001},
+  "perdidas_transmision": {"valor": 4.37, "unidad": "%", "tol_rel": 0.001},
+  "clientes_total": {"valor": 1680946, "unidad": "clientes", "tol_rel": 0.0}
+}
