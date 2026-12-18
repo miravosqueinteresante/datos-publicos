@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Estado:** Ejecutado (2026-12-18) · 15/15 tareas completas · revisión final de rama con veredicto "With fixes" y ola de correcciones re-revisada.
+
 **Goal:** Hacer operativo el modelo de verificación del proyecto: todo dato publicado en `www/datos/` pasa controles automáticos demostrables y una falla impide publicar datos nuevos sin romper el sitio.
 
 **Architecture:** Paquete `verification/` independiente de `connectors/` con checks en cuatro niveles (estructura, invariantes, recálculo desde la fuente, evidencia), asignación de `estado_verificacion` por registro y manifiesto de evidencia en `data/verificacion/`. Los conectores publican de forma atómica solo si la verificación pasa.
@@ -48,7 +50,7 @@ Las cinco clases de entrada que el spec implica pero ningún test de tarea ejerc
 **Interfaces:**
 - Produces: `Hallazgo(check: str, nivel: str, resultado: str, detalle: str, record_id: str | None = None)` (frozen dataclass); `ResultadoRecompute(check: str, cubiertos: set[str], discrepancias: list[dict], no_ejecutado: str | None = None)`; `chequeos_estructurales(records: list[dict], *, requeridos=REQUERIDOS, unidades=UNIDADES) -> list[Hallazgo]`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_checks.py
@@ -100,21 +102,21 @@ class TestEstructura(unittest.TestCase):
         self.assertTrue(any("estado" in h.detalle for h in hs))
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_checks -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification'`.
 
-- [ ] **Step 3: Implementar `verification/model.py` y `verification/checks.py`**
+- [x] **Step 3: Implementar `verification/model.py` y `verification/checks.py`**
 
 `REQUERIDOS` = los 12 campos del schema del maestro §9 (`id, entidad, indicador, valor, unidad, fecha_inicio, fecha_fin, fuente, url, fecha_extraccion, metodo_extraccion, estado_verificacion`). `UNIDADES` = `{"GWh","MWh","kWh","MW","%","clientes","G/kWh"}`. `ESTADOS` = `{"verificado","extraido","revisado","en_conflicto","obsoleto","requiere_revision"}`. Fechas con `datetime.date.fromisoformat`; duplicado por `(indicador, fecha_inicio, fecha_fin, round(valor, 3))`; superposición solo entre registros del mismo indicador usando intervalos inclusivos.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_checks -v`
 Expected: 8 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -135,7 +137,7 @@ git commit -m "feat(verificacion): modelo y chequeos estructurales N1"
 - Consumes: `chequeos_estructurales` de Task 1.
 - Produces: `DatasetSpec(nombre, ruta, formato, invariantes=(), recompute=None, fuente_urls=(), derivado_de=None, local=False)`; `DATASETS: dict[str, DatasetSpec]` con 8 entradas; `cargar(nombre) -> tuple[DatasetSpec, object]`; `main(argv: list[str] | None = None) -> int` (0 ok, 1 falla bloqueante, 2 uso inválido).
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_cli.py
@@ -161,21 +163,21 @@ class TestCLI(unittest.TestCase):
             self.assertEqual(main(["--offline", "--dataset", "inexistente"]), 2)
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_cli -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.cli'`.
 
-- [ ] **Step 3: Implementar `datasets.py`, `cli.py`, `__main__.py`**
+- [x] **Step 3: Implementar `datasets.py`, `cli.py`, `__main__.py`**
 
 `DATASETS` apunta a los JSON reales de `www/datos/`. `formato` es `"registros"` para ande, ande-mvp, itaipu, yacyreta; `"objeto"` para reclamos, arbolado, emergencia, grafo. En esta tarea `--offline` aplica N1 solo a `formato == "registros"`; los objetos emiten un `Hallazgo` `no_ejecutado` con detalle `"chequeos de objeto pendientes"` (se implementan en Task 12). Sin `--dataset`, recorre todos. `--offline` imprime una línea por dataset con el resultado agregado.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_cli -v` y `python -m verification --offline`
 Expected: 3 tests OK; el comando sale 0 e imprime los 8 datasets.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -194,7 +196,7 @@ git commit -m "feat(verificacion): registro de datasets y CLI offline"
 - Consumes: `Hallazgo`, `ResultadoRecompute` (Task 1).
 - Produces: `asignar_estados(records: list[dict], hallazgos: list[Hallazgo], recomputes: list[ResultadoRecompute]) -> tuple[list[dict], dict[str, list[str]]]`; devuelve copias con `estado_verificacion` seteado y motivos por `id`. No muta la lista de entrada.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_estados.py
@@ -249,21 +251,21 @@ class TestEstados(unittest.TestCase):
         self.assertEqual(original["estado_verificacion"], "extraido")
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_estados -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.estados'`.
 
-- [ ] **Step 3: Implementar `asignar_estados`**
+- [x] **Step 3: Implementar `asignar_estados`**
 
 Prioridad: `requiere_revision` (falla N1/N2) > `en_conflicto` (discrepancia N3) > `verificado` (cubierto por N3) > `revisado` (método manual) > `extraido`. Los hallazgos de nivel N4 nunca cambian el estado.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_estados -v`
 Expected: 8 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -282,7 +284,7 @@ git commit -m "feat(verificacion): estados por registro"
 - Consumes: `DatasetSpec` (Task 2), `Hallazgo`/`ResultadoRecompute` (Task 1).
 - Produces: `sha256_archivo(path) -> str`; `construir_manifiesto(dataset, data_path, records, hallazgos, recomputes, fuentes) -> dict`; `escribir_manifiesto(path, m)`; `leer_manifiesto(path)`; `ruta_manifiesto(nombre, base="data/verificacion") -> str`; `verificar_offline(dataset, data_path, base="data/verificacion") -> list[Hallazgo]`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_manifiesto.py
@@ -343,21 +345,21 @@ class TestManifiesto(unittest.TestCase):
         self.assertTrue(any("estado" in h.detalle for h in hs))
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_manifiesto -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.manifiesto'`.
 
-- [ ] **Step 3: Implementar `manifiesto.py`**
+- [x] **Step 3: Implementar `manifiesto.py`**
 
 Estructura del manifiesto exactamente como el spec §5.3: `dataset`, `sha256_dato`, `verificado_en` (UTC ISO), `herramienta` (`verification {__version__}`), `fuentes`, `checks` (agregados, no por registro), `resumen` (`registros`, `estados`), `motivos`. `verificar_offline`: manifiesto ausente → `no_ejecutado`; hash distinto → `falla` con `"hash"` en el detalle; conteo de estados distinto del resumen → `falla` con `"estado"`; cada id de `motivos` debe existir en el JSON.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_manifiesto -v`
 Expected: 5 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -378,7 +380,7 @@ git commit -m "feat(verificacion): manifiesto de evidencia y chequeo offline"
 - Consumes: `Hallazgo` (Task 1).
 - Produces: `invariantes(nombre: str, records: list[dict]) -> list[Hallazgo]`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_invariantes.py
@@ -442,21 +444,21 @@ class TestInvariantes(unittest.TestCase):
         self.assertEqual(invariantes("itaipu", [r("generacion_total", 100.0)]), [])
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_invariantes -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.invariantes'`.
 
-- [ ] **Step 3: Implementar `invariantes.py`**
+- [x] **Step 3: Implementar `invariantes.py`**
 
 Reglas: pérdidas `|dist+trans-total| <= 0.05`; clientes `|suma_categorias-total| <= 1`; consumo: `ratio = (total - suma_categorias)/total` debe estar a `±0.02` de `perdidas_totales/100` (documentar en el módulo que `consumo_total` del SIN incluye pérdidas y la suma por categoría es energía facturada, BAGP p.15); Itaipú y Yacyretá: error relativo `<= 0.005` por año. Cada falla emite un `Hallazgo` con `record_id` de **cada** registro involucrado en el grupo que falla.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_invariantes -v`
 Expected: 8 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -477,7 +479,7 @@ git commit -m "feat(verificacion): invariantes independientes N2"
 - Consumes: `ResultadoRecompute` (Task 1).
 - Produces: `verificar_ande(records: list[dict], contexto: dict | None = None) -> ResultadoRecompute` con `check="N3-valores-oficiales-ande"`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_recompute_ande.py
@@ -500,12 +502,12 @@ class TestAnde(unittest.TestCase):
         self.assertEqual(r.discrepancias[0]["id"], "ande-consumo_total-2025-01-01")
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_recompute_ande -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.recompute'`.
 
-- [ ] **Step 3: Implementar el fixture y `recompute/ande.py`**
+- [x] **Step 3: Implementar el fixture y `recompute/ande.py`**
 
 `verification/fixtures/ande_2025.json` (valores del data map oficial, BAGP 2025 / Pliego 21):
 
@@ -523,12 +525,12 @@ Expected: FAIL con `ModuleNotFoundError: No module named 'verification.recompute
 
 Comparar contra registros con `fecha_inicio` de 2025; cubiertos = ids que coinciden; discrepancias = `{"id", "publicado", "esperado"}`. Es un contraste de regresión contra valores ya validados manualmente, no una re-extracción (documentarlo en el docstring).
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_recompute_ande -v`
 Expected: 2 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -546,7 +548,7 @@ git commit -m "feat(verificacion): contraste N3 de ANDE contra valores oficiales
 **Interfaces:**
 - Produces: `evidencia_url(url, fetcher=None, timeout=60) -> dict`; `evidencia_contenido(url, data: bytes) -> dict`; `evidencia_local(path) -> dict`. Nunca lanzan por errores de red/archivo.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_fuentes.py
@@ -580,21 +582,21 @@ class TestFuentes(unittest.TestCase):
             self.assertEqual(e["sha256"], SHA_ABC)
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_fuentes -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.fuentes'`.
 
-- [ ] **Step 3: Implementar `fuentes.py`**
+- [x] **Step 3: Implementar `fuentes.py`**
 
 `evidencia_url`: si `fetcher` es None usa `urllib.request.urlopen(url, timeout=timeout).read()`; devuelve `{"url", "http": 200, "sha256", "bytes", "obtenido_en"}`; cualquier excepción → `{"url", "error": f"{type(e).__name__}: {e}", "obtenido_en"}`. `evidencia_local` guarda solo el nombre del archivo, nunca la ruta absoluta.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_fuentes -v`
 Expected: 4 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -616,7 +618,7 @@ git commit -m "feat(verificacion): evidencia de fuentes N4"
 - Produces: `VerificacionError(RuntimeError)`; `verificar_y_publicar(nombre, records, out_path, *, contexto=None, fuentes=None, recomputes=None, manifiesto_dir="data/verificacion", conocidos_path="verification/conocidos.json", spec=None) -> dict`.
 - `RECOMPUTES: dict[str, Callable[[list[dict], dict | None], ResultadoRecompute]]` en `verification/recompute/__init__.py` (registra `"ande": verificar_ande`).
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_pipeline.py
@@ -675,12 +677,12 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(m["resumen"]["estados"], {"requiere_revision": 1})
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_pipeline -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.pipeline'`.
 
-- [ ] **Step 3: Implementar `pipeline.py` e integrar ANDE**
+- [x] **Step 3: Implementar `pipeline.py` e integrar ANDE**
 
 Pipeline: N1 → N2 → N3 (si `spec.recompute` y hay contexto) → N4 (solo si `fuentes` viene dado) → excepciones conocidas → estados → si hay `requiere_revision`/`en_conflicto` lanzar `VerificacionError` sin tocar `out_path` → escribir JSON y manifiesto atómicamente.
 
@@ -694,12 +696,12 @@ verificar_y_publicar("ande", recs, OUT, fuentes=fuentes)
 
 El archivo MVP se sigue escribiendo después, sin cambios en esta tarea (Task 13 lo integra).
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_pipeline -v` y `python -m unittest discover -s verification -t . -p "test_*.py"`
 Expected: 4 tests OK y la suite de verificación completa OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/ connectors/ande/run.py
@@ -723,7 +725,7 @@ git commit -m "feat(verificacion): pipeline fail-closed e integracion ANDE"
 - Produces: `recomputar(csv_text: str) -> dict[tuple[str, int], float]`; `verificar_itaipu(records, contexto) -> ResultadoRecompute` (`check="N3-recalculo-itaipu"`).
 - Consumes: `contexto["ons_csv"]` (texto del CSV).
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `verification/fixtures/itaipu_ons.csv`:
 ```csv
@@ -774,12 +776,12 @@ class TestItaipu(unittest.TestCase):
         self.assertIsNotNone(verificar_itaipu(RECORDS, {}).no_ejecutado)
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_recompute_itaipu -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.recompute.itaipu'`.
 
-- [ ] **Step 3: Implementar el recálculo y la integración**
+- [x] **Step 3: Implementar el recálculo y la integración**
 
 `recomputar` parsea con `csv.DictReader(delimiter=";")`, `datetime.fromisoformat`, suma MW por año, divide por 1000 (MW·h → GWh) y calcula `suministro_paraguay = 50hz - 50hz_br`. Cualquier fila inválida lanza `ValueError(f"fila {n}: {motivo}")`; `verificar_itaipu` la convierte en `no_ejecutado`. Tolerancia relativa 0.005 contra cada registro publicado; el año sale de `fecha_inicio[:4]`.
 
@@ -793,12 +795,12 @@ verificar_y_publicar("itaipu", records, OUT, contexto={"ons_csv": text},
                      fuentes=[evidencia_contenido(connector.CSV_URL, raw)])
 ```
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_recompute_itaipu -v` y `python -m unittest connectors.itaipu.tests.test_connector -v`
 Expected: 5 tests OK y los tests del conector siguen OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/ connectors/itaipu/
@@ -820,7 +822,7 @@ git commit -m "feat(verificacion): recalculo independiente de Itaipu e integraci
 **Interfaces:**
 - Produces: `verificar_yacyreta(records, contexto) -> ResultadoRecompute` (`check="N3-contraste-yacyreta"`).
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_recompute_yacyreta.py
@@ -844,23 +846,23 @@ class TestYacyreta(unittest.TestCase):
         self.assertEqual(r.discrepancias[0]["id"], "yacyreta-generacion_total-2019")
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_recompute_yacyreta -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.recompute.yacyreta'`.
 
-- [ ] **Step 3: Implementar el fixture, el módulo y la integración**
+- [x] **Step 3: Implementar el fixture, el módulo y la integración**
 
 `yacyreta_anuales.json` con los totales documentados por año (GWh): 2016: 21627, 2017: 20827, 2018: 19470, 2019: 17281, 2020: 14857.292, 2021: 13372, 2022: 16130, 2023: 19916, 2024: 16071, 2025: 16103. Docstring: valores documentados en `research_yacyreta_complete/findings.md` y fuentes EBY/ABC citadas allí; es un contraste, no una re-extracción. Tolerancia relativa 0.005.
 
 `connectors/yacyreta/run.py`: antes de escribir, `verificar_y_publicar("yacyreta", recs, OUT, fuentes=[evidencia_url(u) for u in sorted({r["url"] for r in recs if r.get("url")})])`.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_recompute_yacyreta -v` y `python -m unittest connectors.yacyreta.tests.test_extractor -v`
 Expected: 2 tests OK y el extractor sigue OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/ connectors/yacyreta/run.py
@@ -880,7 +882,7 @@ git commit -m "feat(verificacion): contraste N3 de Yacyreta e integracion"
 **Interfaces:**
 - Produces: `verificar_reclamos(publicado: dict, contexto: dict) -> ResultadoRecompute` (`check="N3-recuento-reclamos"`); lee `contexto["local_sources"]` (carpeta con los 4 XLSX).
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_recompute_reclamos.py
@@ -927,21 +929,21 @@ class TestReclamos(unittest.TestCase):
         self.assertIsNotNone(verificar_reclamos(self.pub, {"local_sources": self.tmp.name}).no_ejecutado)
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_recompute_reclamos -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.recompute.reclamos'`.
 
-- [ ] **Step 3: Implementar `reclamos.py`**
+- [x] **Step 3: Implementar `reclamos.py`**
 
 Implementación propia con `openpyxl.load_workbook(..., read_only=True)`, hojas `PENDIENTES`/`FINALIZADOS` (2025 usa `PENDIENTE`/`FINALIZADO`), columna `Nro Reclamo` no vacía como conteo. Compara `total`, `pendientes`, `finalizados` y `tasa_resolucion` (tolerancia 0.1). Cualquier archivo faltante o ilegible → `no_ejecutado` con el motivo; nunca excepción.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_recompute_reclamos -v`
 Expected: 4 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -961,7 +963,7 @@ git commit -m "feat(verificacion): recuento independiente de reclamos"
 **Interfaces:**
 - Produces: `chequeos_objeto(nombre: str, obj: dict) -> list[Hallazgo]`; CLI acepta `--local-sources PATH` y `--write-manifest`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_checks_objeto.py
@@ -991,12 +993,12 @@ class TestObjetos(unittest.TestCase):
         self.assertTrue(any("inexistente" in h.detalle for h in chequeos_objeto("grafo", obj)))
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_checks_objeto -v`
 Expected: FAIL con `AttributeError: module 'verification.checks' has no attribute 'chequeos_objeto'`.
 
-- [ ] **Step 3: Implementar los chequeos y el flujo local**
+- [x] **Step 3: Implementar los chequeos y el flujo local**
 
 Reglas exactas:
 - `reclamos`: `_meta.registros == kpis.total`; `sum(por_estado[].total) == kpis.total`; `kpis.pendientes + finalizados + anulados <= total`; `|tasa - finalizados/total*100| <= 0.1`; `sum(por_anio[].total) == total`; cada `por_anio.total == pendientes+finalizados+anulados+otros`.
@@ -1006,12 +1008,12 @@ Reglas exactas:
 
 CLI: `--write-manifest` con `--dataset` escribe `data/verificacion/<dataset>.json` para objetos (hash + checks) y, para reclamos con `--local-sources`, corre `verificar_reclamos`. `--offline` ahora usa `chequeos_objeto` para los 4 objetos.
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest discover -s verification -t . -p "test_*.py"` y `python -m verification --offline`
 Expected: suite completa OK y el comando sale 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/
@@ -1030,7 +1032,7 @@ git commit -m "feat(verificacion): chequeos de objetos municipales y manifiestos
 **Interfaces:**
 - Produces: `verificar_derivado(nombre, out_path, origen_nombre, *, manifiesto_dir="data/verificacion") -> dict`; lanza `VerificacionError` si algún registro no existe en el origen o difiere en valor/unidad/fechas.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 ```python
 # verification/tests/test_derivados.py
@@ -1065,12 +1067,12 @@ class TestDerivados(unittest.TestCase):
                                origen_path=self.origen)
 ```
 
-- [ ] **Step 2: Ejecutar y verificar que falla**
+- [x] **Step 2: Ejecutar y verificar que falla**
 
 Run: `python -m unittest verification.tests.test_derivados -v`
 Expected: FAIL con `ModuleNotFoundError: No module named 'verification.derivados'`.
 
-- [ ] **Step 3: Implementar `derivados.py` e integrar en ANDE**
+- [x] **Step 3: Implementar `derivados.py` e integrar en ANDE**
 
 `verificar_derivado` recibe `origen_path` opcional (default: `DATASETS[origen_nombre].ruta`), compara por `id` los campos `valor`, `unidad`, `fecha_inicio`, `fecha_fin` y escribe un manifiesto con `derivado_de` y el hash del origen. En `connectors/ande/run.py`, tras publicar ANDE:
 
@@ -1083,12 +1085,12 @@ if mvp:
 
 (La lista `recs` ya tiene los estados asignados por el pipeline.)
 
-- [ ] **Step 4: Ejecutar y verificar que pasa**
+- [x] **Step 4: Ejecutar y verificar que pasa**
 
 Run: `python -m unittest verification.tests.test_derivados -v`
 Expected: 2 tests OK.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add verification/ connectors/ande/run.py
@@ -1111,12 +1113,12 @@ git commit -m "feat(verificacion): dataset derivado ANDE-MVP"
 **Interfaces:**
 - Consumes: CLI `python -m verification` (Tasks 2–13).
 
-- [ ] **Step 1: Verificar localmente los comandos que correrá CI**
+- [x] **Step 1: Verificar localmente los comandos que correrá CI**
 
 Run: `python -m unittest discover -s connectors -t . -p "test_*.py"` y `python -m unittest discover -s verification -t . -p "test_*.py"` y `python -m verification --offline`
 Expected: las tres suites OK, salida 0. (Los manifests de los 8 datasets deben existir o el chequeo offline emite `no_ejecutado`.)
 
-- [ ] **Step 2: Editar los workflows**
+- [x] **Step 2: Editar los workflows**
 
 En cada `actualizar-*.yml`, reemplazar la lista parcial de tests por:
 ```yaml
@@ -1140,12 +1142,12 @@ En `deploy-pages.yml`, tras el checkout del job `build`:
 
 Crear `auditar-datos.yml`: `cron: "0 8 * * 1"` + `workflow_dispatch`; instala `pdfplumber`; corre `python -m verification` (todos los datasets; los municipales quedan `no_ejecutado` por fuentes locales); sube `data/verificacion/` como artefacto con `actions/upload-artifact@v4` y `if: always()`.
 
-- [ ] **Step 3: Validar sintaxis YAML**
+- [x] **Step 3: Validar sintaxis YAML**
 
 Run: `python -c "import yaml,glob; [yaml.safe_load(open(p, encoding='utf-8')) for p in glob.glob('.github/workflows/*.yml')]; print('ok')"`
 Expected: `ok`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add .github/workflows/
@@ -1163,20 +1165,20 @@ git commit -m "ci: compuertas de verificacion y auditoria semanal"
 - Modify: `README.md`
 - Modify: `docs/fuentes/ande-data-map.md` (nota de la brecha consumo facturado vs consumo SIN)
 
-- [ ] **Step 1: Escribir `verification/README.md`**
+- [x] **Step 1: Escribir `verification/README.md`**
 
 Secciones: qué verifica cada nivel; estados y prioridad; política de fallas (§5.7 del spec); cómo correr (`python -m verification`, `--offline`, `--dataset`, `--local-sources`, `--write-manifest`); excepciones conocidas en `conocidos.json`; cómo regenerar manifiestos locales; limitación de CI para municipales.
 
-- [ ] **Step 2: Actualizar `README.md` y el data map**
+- [x] **Step 2: Actualizar `README.md` y el data map**
 
 En `README.md`, agregar a Arquitectura: `verification/` y `data/verificacion/`; una sección corta "Verificación" con el comando y el principio fail-closed. En `docs/fuentes/ande-data-map.md`, agregar una brecha: el total de consumo del SIN (29.418,538 GWh) incluye pérdidas, mientras que la suma por categoría es energía facturada (21.919,31 GWh sin exportación + alumbrado); no son comparables directamente.
 
-- [ ] **Step 3: Verificación final completa**
+- [x] **Step 3: Verificación final completa**
 
 Run: `python -m unittest discover -s connectors -t . -p "test_*.py"` y `python -m unittest discover -s verification -t . -p "test_*.py"` y `python -m verification --offline`
 Expected: todo OK.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add verification/README.md README.md docs/fuentes/ande-data-map.md

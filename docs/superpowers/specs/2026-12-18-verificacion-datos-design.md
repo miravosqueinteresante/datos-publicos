@@ -147,8 +147,9 @@ verification/
 ```
 
 `--offline` valida estructura, invariantes, manifiesto contra el hash del dato publicado y
-estados, sin descargar fuentes: es lo que corre en deploy. La verificación completa (con
-fuentes) corre en los workflows de actualización y en una auditoría semanal.
+estados, sin descargar fuentes: es lo que corre en deploy. La verificación N1–N3 en línea
+corre en los workflows de actualización y en una auditoría semanal; la evidencia N4 se
+registra en cada corrida de conector con los bytes realmente descargados.
 
 ### 5.6 Cobertura por dataset
 
@@ -188,7 +189,7 @@ Los datasets municipales no se pueden recalcular en CI (los XLSX viven fuera del
 python -m verification --dataset reclamos --local-sources "C:\...\Reclamos Municipalidad" --write-manifest
 ```
 
-El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo manifiesto existente coincida con su JSON: si se regenera un dataset y se olvida el manifiesto, el deploy falla de forma visible (no publica datos sin evidencia), nunca deja el sitio roto. Para `grafo.json` (editado a mano) aplica el mismo flujo.
+El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo manifiesto existente coincida con su JSON: si se regenera un dataset y el manifiesto queda desactualizado, el deploy falla de forma visible; si el manifiesto falta, el dataset queda `no_ejecutado` y no bloquea (por diseño, para no frenar el bootstrap ni las corridas de conectores). Nunca deja el sitio roto. Para `grafo.json` (editado a mano) aplica el mismo flujo.
 
 ## 6. Enfoques considerados
 
@@ -203,7 +204,7 @@ El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo man
 3. **Itaipú:** N3 recálculo completo ONS, compuerta y manifiesto.
 4. **Yacyretá:** N2 + fixture anual, compuerta.
 5. **Municipal:** recuento de reclamos integrado; N1/N2 para arbolado, emergencia y grafo.
-6. **CI:** workflows de actualización con suite completa, deploy con `--offline`, auditoría semanal de fuentes.
+6. **CI:** workflows de actualización con suite completa, deploy con `--offline`, auditoría semanal en línea (N1–N3).
 7. **Documentación:** `verification/README.md`, actualización del README principal y del estado del maestro local.
 
 ## 8. Decisiones tomadas (a corregir si no acordás)
@@ -225,7 +226,7 @@ El manifiesto se commitea con el JSON regenerado. `--offline` exige que todo man
 
 ## 10. Criterios de aceptación
 
-- `python -m verification` pasa sobre los 8 datasets y produce manifiestos.
+- `python -m verification` pasa sobre los 8 datasets (en línea; `reclamos` requiere `--local-sources`). Los manifiestos de los datasets de registros los generan y commitean los conectores al publicar; los municipales se generan con `--write-manifest`.
 - Un valor alterado a mano en un JSON publicado hace fallar la verificación (test de mutación).
 - Un fallo de invariante impide que el conector sobrescriba el JSON (test con store simulado).
 - `deploy-pages` no publica si los tests o la verificación offline fallan.
