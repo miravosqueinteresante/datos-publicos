@@ -1,0 +1,2 @@
+# Dependencias de los tests de verification y del modo local (--local-sources).
+openpyxl>=3.1
