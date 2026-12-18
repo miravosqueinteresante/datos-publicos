@@ -7,13 +7,18 @@ CSV_URL = ("https://ons-aws-prod-opendata.s3.amazonaws.com/"
            "dataset/geracao_itaipu/GERACAO_ITAIPU.csv")
 
 
-def fetch(url=None):
-    """Descarga CSV del ONS."""
+def fetch_raw(url=None):
+    """Descarga el CSV del ONS y devuelve su contenido en bytes."""
     if url is None:
         url = CSV_URL
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read().decode("utf-8")
+        return r.read()
+
+
+def fetch(url=None):
+    """Descarga CSV del ONS."""
+    return fetch_raw(url).decode("utf-8")
 
 
 def extract(text):

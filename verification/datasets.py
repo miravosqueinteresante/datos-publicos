@@ -39,7 +39,7 @@ class DatasetSpec:
 DATASETS = {
     "ande": DatasetSpec("ande", "www/datos/ande-indicadores.json", "registros", recompute="ande"),
     "ande-mvp": DatasetSpec("ande-mvp", "www/datos/ande-indicadores-mvp.json", "registros"),
-    "itaipu": DatasetSpec("itaipu", "www/datos/itaipu-indicadores.json", "registros"),
+    "itaipu": DatasetSpec("itaipu", "www/datos/itaipu-indicadores.json", "registros", recompute="itaipu"),
     "yacyreta": DatasetSpec("yacyreta", "www/datos/yacyreta-indicadores.json", "registros"),
     "reclamos": DatasetSpec("reclamos", "www/datos/reclamos.json", "objeto"),
     "arbolado": DatasetSpec("arbolado", "www/datos/arbolado.json", "objeto"),

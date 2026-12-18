@@ -9,7 +9,9 @@ from collections.abc import Callable
 
 from verification.model import ResultadoRecompute
 from verification.recompute.ande import verificar_ande
+from verification.recompute.itaipu import verificar_itaipu
 
 RECOMPUTES: dict[str, Callable[[list[dict], dict | None], ResultadoRecompute]] = {
     "ande": verificar_ande,
+    "itaipu": verificar_itaipu,
 }
