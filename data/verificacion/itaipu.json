@@ -1,0 +1,36 @@
+{
+  "dataset": "www/datos/itaipu-indicadores.json",
+  "sha256_dato": "5af429b27a1632dc38468ebb897c580d07828f8eddfe91b023c9c087b969583a",
+  "verificado_en": "2026-12-19T11:26:44Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [
+    {
+      "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
+      "sha256": "39c8eec6228b9fa82209887a02ce916a7e3ae1545ca8ac7ff9e90622420c3106",
+      "bytes": 15743880,
+      "obtenido_en": "2026-12-19T11:26:43Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "N1-schema",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "135 registros"
+    },
+    {
+      "id": "N3-recalculo-itaipu",
+      "nivel": "N3",
+      "resultado": "ok",
+      "detalle": "130/130 coinciden"
+    }
+  ],
+  "resumen": {
+    "registros": 135,
+    "estados": {
+      "extraido": 5,
+      "verificado": 130
+    }
+  },
+  "motivos": {}
+}

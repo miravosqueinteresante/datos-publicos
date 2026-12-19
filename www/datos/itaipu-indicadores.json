@@ -12,9 +12,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2000",
@@ -29,9 +29,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2000",
@@ -46,9 +46,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2000",
@@ -63,9 +63,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2000",
@@ -80,9 +80,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2001",
@@ -97,9 +97,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2001",
@@ -114,9 +114,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2001",
@@ -131,9 +131,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2001",
@@ -148,9 +148,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2001",
@@ -165,9 +165,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2002",
@@ -182,9 +182,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2002",
@@ -199,9 +199,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2002",
@@ -216,9 +216,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2002",
@@ -233,9 +233,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2002",
@@ -250,9 +250,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2003",
@@ -267,9 +267,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2003",
@@ -284,9 +284,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2003",
@@ -301,9 +301,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2003",
@@ -318,9 +318,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2003",
@@ -335,9 +335,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2004",
@@ -352,9 +352,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2004",
@@ -369,9 +369,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2004",
@@ -386,9 +386,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2004",
@@ -403,9 +403,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2004",
@@ -420,9 +420,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2005",
@@ -437,9 +437,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2005",
@@ -454,9 +454,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2005",
@@ -471,9 +471,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2005",
@@ -488,9 +488,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2005",
@@ -505,9 +505,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2006",
@@ -522,9 +522,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2006",
@@ -539,9 +539,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2006",
@@ -556,9 +556,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2006",
@@ -573,9 +573,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2006",
@@ -590,9 +590,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2007",
@@ -607,9 +607,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2007",
@@ -624,9 +624,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2007",
@@ -641,9 +641,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2007",
@@ -658,9 +658,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2007",
@@ -675,9 +675,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2008",
@@ -692,9 +692,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2008",
@@ -709,9 +709,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2008",
@@ -726,9 +726,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2008",
@@ -743,9 +743,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2008",
@@ -760,9 +760,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2009",
@@ -777,9 +777,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2009",
@@ -794,9 +794,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2009",
@@ -811,9 +811,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2009",
@@ -828,9 +828,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2009",
@@ -845,9 +845,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2010",
@@ -862,9 +862,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2010",
@@ -879,9 +879,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2010",
@@ -896,9 +896,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2010",
@@ -913,9 +913,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2010",
@@ -930,9 +930,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2011",
@@ -947,9 +947,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2011",
@@ -964,9 +964,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2011",
@@ -981,9 +981,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2011",
@@ -998,9 +998,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2011",
@@ -1015,9 +1015,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2012",
@@ -1032,9 +1032,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2012",
@@ -1049,9 +1049,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2012",
@@ -1066,9 +1066,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2012",
@@ -1083,9 +1083,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2012",
@@ -1100,9 +1100,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2013",
@@ -1117,9 +1117,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2013",
@@ -1134,9 +1134,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2013",
@@ -1151,9 +1151,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2013",
@@ -1168,9 +1168,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2013",
@@ -1185,9 +1185,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2014",
@@ -1202,9 +1202,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2014",
@@ -1219,9 +1219,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2014",
@@ -1236,9 +1236,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2014",
@@ -1253,9 +1253,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2014",
@@ -1270,9 +1270,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2015",
@@ -1287,9 +1287,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2015",
@@ -1304,9 +1304,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2015",
@@ -1321,9 +1321,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2015",
@@ -1338,9 +1338,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2015",
@@ -1355,9 +1355,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2016",
@@ -1372,9 +1372,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2016",
@@ -1389,9 +1389,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2016",
@@ -1406,9 +1406,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2016",
@@ -1423,9 +1423,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2016",
@@ -1440,9 +1440,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2017",
@@ -1457,9 +1457,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2017",
@@ -1474,9 +1474,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2017",
@@ -1491,9 +1491,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2017",
@@ -1508,9 +1508,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2017",
@@ -1525,9 +1525,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2018",
@@ -1542,9 +1542,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2018",
@@ -1559,9 +1559,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2018",
@@ -1576,9 +1576,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2018",
@@ -1593,9 +1593,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2018",
@@ -1610,9 +1610,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2019",
@@ -1627,9 +1627,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2019",
@@ -1644,9 +1644,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2019",
@@ -1661,9 +1661,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2019",
@@ -1678,9 +1678,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2019",
@@ -1695,9 +1695,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2020",
@@ -1712,9 +1712,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2020",
@@ -1729,9 +1729,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2020",
@@ -1746,9 +1746,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2020",
@@ -1763,9 +1763,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2020",
@@ -1780,9 +1780,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2021",
@@ -1797,9 +1797,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2021",
@@ -1814,9 +1814,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2021",
@@ -1831,9 +1831,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2021",
@@ -1848,9 +1848,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2021",
@@ -1865,9 +1865,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2022",
@@ -1882,9 +1882,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2022",
@@ -1899,9 +1899,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2022",
@@ -1916,9 +1916,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2022",
@@ -1933,9 +1933,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2022",
@@ -1950,9 +1950,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2023",
@@ -1967,9 +1967,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2023",
@@ -1984,9 +1984,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2023",
@@ -2001,9 +2001,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2023",
@@ -2018,9 +2018,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2023",
@@ -2035,9 +2035,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2024",
@@ -2052,9 +2052,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2024",
@@ -2069,9 +2069,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2024",
@@ -2086,9 +2086,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2024",
@@ -2103,9 +2103,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2024",
@@ -2120,9 +2120,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2025",
@@ -2137,9 +2137,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_60hz-2025",
@@ -2154,9 +2154,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_sector_50hz-2025",
@@ -2171,9 +2171,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_brasil-2025",
@@ -2188,9 +2188,9 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-suministro_paraguay-2025",
@@ -2205,16 +2205,16 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
-    "estado_verificacion": "extraido"
+    "estado_verificacion": "verificado"
   },
   {
     "id": "itaipu-generacion_total-2026",
     "entidad": "Itaipú Binacional",
     "entidad_id": "itaipu",
     "indicador": "generacion_total",
-    "valor": 77006.70528700012,
+    "valor": 77257.29009100012,
     "unidad": "GWh",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": "2026-12-31",
@@ -2222,7 +2222,7 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
     "estado_verificacion": "extraido"
   },
@@ -2231,7 +2231,7 @@
     "entidad": "Itaipú Binacional",
     "entidad_id": "itaipu",
     "indicador": "generacion_sector_60hz",
-    "valor": 38941.080365000016,
+    "valor": 39064.68011500001,
     "unidad": "GWh",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": "2026-12-31",
@@ -2239,7 +2239,7 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
     "estado_verificacion": "extraido"
   },
@@ -2248,7 +2248,7 @@
     "entidad": "Itaipú Binacional",
     "entidad_id": "itaipu",
     "indicador": "generacion_sector_50hz",
-    "valor": 38065.6249220001,
+    "valor": 38192.60997600011,
     "unidad": "GWh",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": "2026-12-31",
@@ -2256,7 +2256,7 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
     "estado_verificacion": "extraido"
   },
@@ -2265,7 +2265,7 @@
     "entidad": "Itaipú Binacional",
     "entidad_id": "itaipu",
     "indicador": "suministro_brasil",
-    "valor": 48945.57171299988,
+    "valor": 49109.30459199991,
     "unidad": "GWh",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": "2026-12-31",
@@ -2273,7 +2273,7 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
     "estado_verificacion": "extraido"
   },
@@ -2282,7 +2282,7 @@
     "entidad": "Itaipú Binacional",
     "entidad_id": "itaipu",
     "indicador": "suministro_paraguay",
-    "valor": 28061.133574000047,
+    "valor": 28147.985499000057,
     "unidad": "GWh",
     "fecha_inicio": "2026-01-01",
     "fecha_fin": "2026-12-31",
@@ -2290,7 +2290,7 @@
     "documento": null,
     "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
     "fecha_publicacion": null,
-    "fecha_extraccion": "2026-12-18",
+    "fecha_extraccion": "2026-12-19",
     "metodo_extraccion": "extraccion_api",
     "estado_verificacion": "extraido"
   }
