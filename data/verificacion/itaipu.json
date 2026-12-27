@@ -1,14 +1,14 @@
 {
   "dataset": "www/datos/itaipu-indicadores.json",
-  "sha256_dato": "7d14be3fcf5173918f630c88fb18fb277df7c7b102d203167a5cc4985d8e8a2d",
-  "verificado_en": "2026-12-26T12:21:59Z",
+  "sha256_dato": "2c8586e76388dcea6b5a3fb066743779e0cf0827d6150bfe1deaaf2ec93eb1cb",
+  "verificado_en": "2026-12-27T12:36:51Z",
   "herramienta": "verification 0.1.0",
   "fuentes": [
     {
       "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_itaipu/GERACAO_ITAIPU.csv",
-      "sha256": "ea8ede337a81db29a0eb23cf0fd21338d0a89783fbff8dea8d3547193b003aa7",
-      "bytes": 15754029,
-      "obtenido_en": "2026-12-26T12:21:58Z"
+      "sha256": "636bd92e774232bf275eece6c3443a459651b35771e76c7a550b1a17de81022d",
+      "bytes": 15755736,
+      "obtenido_en": "2026-12-27T12:36:50Z"
     }
   ],
   "checks": [
