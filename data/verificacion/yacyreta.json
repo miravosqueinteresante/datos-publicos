@@ -1,0 +1,94 @@
+{
+  "dataset": "www/datos/yacyreta-indicadores.json",
+  "sha256_dato": "0632266fda02f5ddd8ddebd166b6e7d8e8e11ddc2af2e445671a65c83e5939b5",
+  "verificado_en": "2027-01-01T15:41:05Z",
+  "herramienta": "verification 0.1.0",
+  "fuentes": [
+    {
+      "url": "https://economis.com.ar/yacyreta-tuvo-una-caida-del-10-en-la-generacion-durante-el-ano-2021/",
+      "http": 200,
+      "sha256": "6d436897279da0b10d3cfb95e3eaec64b31e20c70b9b280576af93b1cb12d3b2",
+      "bytes": 116293,
+      "obtenido_en": "2027-01-01T15:40:56Z"
+    },
+    {
+      "url": "https://paraguayoindependiente.com/2026/01/21/yacyreta-muestra-una-senal-preocupante-para-paraguay/",
+      "http": 200,
+      "sha256": "5ff709884e86b90fc369b1911f238ca60c09eb4923fa4b2db92bcfd2c94a773e",
+      "bytes": 168696,
+      "obtenido_en": "2027-01-01T15:40:57Z"
+    },
+    {
+      "url": "https://www.abc.com.py/economia/2023/01/01/yacyreta-entrega-de-energia-fue-20-mas-que-el-2021/",
+      "http": 200,
+      "sha256": "e49489c01749a64e561a33a383a71337bfff5156aa5ac54e3f80f24aa5d309b1",
+      "bytes": 291394,
+      "obtenido_en": "2027-01-01T15:40:58Z"
+    },
+    {
+      "url": "https://www.abc.com.py/economia/2025/01/19/energia-de-yacyreta-la-ande-retiro-171-mas-de-la-central-en-2024/",
+      "http": 200,
+      "sha256": "9122344e542df70e46df9447e348be446cd05a19e2493de84c83412c68e234db",
+      "bytes": 303657,
+      "obtenido_en": "2027-01-01T15:40:59Z"
+    },
+    {
+      "url": "https://www.abc.com.py/edicion-impresa/suplementos/economico/2024/02/25/yacyreta-paraguay-uso-7-y-argentina-93/",
+      "http": 200,
+      "sha256": "1c9b5dc4d40e77b4fd731c0514ef0e570e8de8b3973f1487a9bacf06fa966898",
+      "bytes": 307539,
+      "obtenido_en": "2027-01-01T15:41:00Z"
+    },
+    {
+      "url": "https://www.cooperativacalf.com.ar/yacyreta-registro-un-record-de-produccion-electrica-en-diciembre/",
+      "http": 200,
+      "sha256": "8d3ad0fb9fb06f344f68b3de51000af83834703530d0c6d908cff650c09e7e47",
+      "bytes": 91823,
+      "obtenido_en": "2027-01-01T15:41:01Z"
+    },
+    {
+      "url": "https://www.eby.gov.py/al-cierre-de-2018-yacyreta-acumula-359-millones-de-mw-h/",
+      "http": 200,
+      "sha256": "793f19bc293fa9d3ee7d9087b82b945720c84454bcf393a7e2d2fded4f52562c",
+      "bytes": 116319,
+      "obtenido_en": "2027-01-01T15:41:03Z"
+    },
+    {
+      "url": "https://www.eby.gov.py/generacion-de-energia/",
+      "http": 200,
+      "sha256": "f0fb212a96f31cff1797a81b32a1fa84f14f230ba6a42f107536362dde8bca8e",
+      "bytes": 115957,
+      "obtenido_en": "2027-01-01T15:41:04Z"
+    },
+    {
+      "url": "https://www.eby.gov.py/informe-de-produccion-anual-de-la-central-hidroelectrica-yacyreta/",
+      "http": 200,
+      "sha256": "00080f1df698cd929505d9db6bdd752aca8a1e5fe0d24983455b81da1cd74e3e",
+      "bytes": 116096,
+      "obtenido_en": "2027-01-01T15:41:05Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "N1-schema",
+      "nivel": "N1",
+      "resultado": "ok",
+      "detalle": "14 registros"
+    },
+    {
+      "id": "N3-contraste-yacyreta",
+      "nivel": "N3",
+      "resultado": "ok",
+      "detalle": "10/10 coinciden"
+    }
+  ],
+  "resumen": {
+    "registros": 14,
+    "estados": {
+      "extraido": 2,
+      "revisado": 2,
+      "verificado": 10
+    }
+  },
+  "motivos": {}
+}
